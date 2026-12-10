@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "n1 says Vantage Holdings acquired Marlow Software, not Brightwater Foods. The real Brightwater signal is n2: it acquired Lumen Route, a 70-person customer insights team. The company and headcount are wrong, and the evidence does not support the claim.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0105391,
+    "num_turns": 2,
+    "duration_ms": 7757,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 855
+  }
+}

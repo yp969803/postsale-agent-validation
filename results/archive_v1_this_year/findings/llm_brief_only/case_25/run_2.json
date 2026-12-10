@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-01",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 does not exist in the people list. The security questionnaire would normally belong to the security lead, p05.",
+      "confidence": "high"
+    },
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Health band is 'Stable' with a score of 55, yet weekly active users fell 34.6% and power users have gone quiet. The band does not fit the score or the risk described.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0101439,
+    "num_turns": 2,
+    "duration_ms": 6410,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 838
+  }
+}

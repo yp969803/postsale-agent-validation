@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-21",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor FDE (p02), while the customer's security lead (p01) is the natural owner. p01 is not assigned any task.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011710400000000001,
+    "num_turns": 2,
+    "duration_ms": 10008,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 994
+  }
+}

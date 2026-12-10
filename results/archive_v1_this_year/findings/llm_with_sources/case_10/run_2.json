@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The order form gives a renewal date of 2027-07-10, not 2027-08-18. The days_to_renewal figure of 334 follows from the wrong date. From 2026-09-18 to 2027-07-10 is 295 days.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010552500000000001,
+    "num_turns": 2,
+    "duration_ms": 7727,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 857
+  }
+}

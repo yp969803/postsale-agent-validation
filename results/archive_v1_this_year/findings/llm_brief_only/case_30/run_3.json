@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "contradiction",
+      "explanation": "The task is marked done, but the renewal open risks say SCIM provisioning is still failing its group-sync test (citing the same evidence, e5).",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-36",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by the vendor's forward deployed engineer (p02). The customer's security lead (p05, Priya Eriksen) is the likelier owner.",
+      "confidence": "low"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The intent is stated as a firm confirmation from the executive sponsor to renew. This may overstate what u13 says, and it sits alongside a 35% usage drop and open risks.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011503700000000002,
+    "num_turns": 2,
+    "duration_ms": 7111,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 973
+  }
+}

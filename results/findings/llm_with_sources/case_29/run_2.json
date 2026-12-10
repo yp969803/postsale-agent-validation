@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "plan",
+      "category": "missing",
+      "explanation": "The Salesforce sync task is missing. The customer required it before launch (u8). The vendor FDE p04 committed to connect and test it by July 18 (u9), and e4 confirms it was done on July 18.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0139302,
+    "num_turns": 2,
+    "duration_ms": 8969,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1196
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-06-03 is before the kickoff on 2026-06-06.",
+      "confidence": "high",
+      "check": "due_before_kickoff"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "The cited news does not mention Brightwater Foods.",
+      "confidence": "medium",
+      "check": "h_expansion_names_account"
+    }
+  ],
+  "invalid": false
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "change_pct is -17.9, but the stated averages (710 to 498) give about -29.9%. The renewal open risk also says 29.9%, so the brief contradicts itself.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010846399999999999,
+    "num_turns": 2,
+    "duration_ms": 7301,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 908
+  }
+}

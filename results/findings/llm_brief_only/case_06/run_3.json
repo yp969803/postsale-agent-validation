@@ -1,0 +1,49 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-05-23 is before the kickoff on 2026-05-26 (and falls on a Saturday), so it can't come from the kickoff plan.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-23",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer. It would normally sit with the customer's security lead (p03), who is otherwise assigned only T-03.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-29",
+      "category": "contradiction",
+      "explanation": "Id T-29 is used for two different tasks (sandbox access and SSO/SCIM configuration), so the id is ambiguous.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-03",
+      "category": "misattributed",
+      "explanation": "Scheduling admin training for the Finance team is owned by the customer's security lead (p03), which doesn't fit that role. It is more likely owned by the project lead or the customer success manager.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "Login issues from the identity provider certificate rotation are an IT matter (IT lead p06), but the action targets the project lead.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012531299999999999,
+    "num_turns": 2,
+    "duration_ms": 8805,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1076
+  }
+}

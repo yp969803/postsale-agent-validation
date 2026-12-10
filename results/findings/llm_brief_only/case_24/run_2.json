@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "contradiction",
+      "explanation": "T-23 (SSO and SCIM configuration) is marked done, but the renewal open risks say SCIM provisioning is still failing its group-sync test. Both cite e5. Either the task is not actually done or the open risk is stale.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010741600000000002,
+    "num_turns": 2,
+    "duration_ms": 6762,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 897
+  }
+}

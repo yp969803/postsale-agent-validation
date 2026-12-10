@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "Sending sandbox access and the data dictionary is a vendor task, but it is owned by p01, the customer's executive sponsor. It probably belongs to the vendor FDE (p02).",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-14",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p02, a vendor engineer. The customer's security lead (p04) would normally complete and return it.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-14",
+      "category": "wrong_value",
+      "explanation": "The due date of 2026-01-21 is before the kickoff date of 2026-01-24, so the task was due before the plan existed.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0107399,
+    "num_turns": 2,
+    "duration_ms": 7200,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 898
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The brief gives ARR of 156,000 USD. The order form (ORD-6372) says 130,000 USD.",
+      "confidence": "high"
+    },
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The health score of 52 appears in none of the sources. Only the band definitions are given, so the score looks invented.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0285372,
+    "num_turns": 2,
+    "duration_ms": 9227,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1009
+  }
+}

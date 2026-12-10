@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Injector: build benchmark cases from the baseline and the fault catalog.
+"""Build benchmark cases: a fresh synthetic account per case, with planted mistakes in the brief.
 
-Writes   cases/case_XX.yaml      one configuration per case (config only; no labels)
-         cases/ground_truth.json answer key (never shown to any checker)
-         cases/split.json        development / held-out split
+Writes   cases/case_XX/brief.yaml    the agent's brief (what a checker reviews; no labels)
+         cases/case_XX/sources.yaml  what really happened (identical to the clean account's sources)
+         cases/ground_truth.json     answer key (never shown to any checker)
+         cases/split.json            development / held-out split
 
-Case types: single (one per catalog fault), multi (2-4 non-colliding faults), control (no fault;
-benign rewording only). Case numbers are shuffled so the number does not reveal the type.
-Every case is verified before writing: each fault's patch is visible, only the objects the
-faults touch differ from the baseline, and integrity.py fires exactly the expected checks.
+Case types: single (one per catalog fault), multi (2-4 faults on different objects), control (no fault).
+Case numbers are shuffled so the number does not reveal the type. Every case is verified before writing:
+only the objects the faults touch differ from the clean brief, the sources are untouched, and
+checkers/rules.py fires exactly the structural checks the faults declare (controls: nothing at all).
 
 Usage: python3 generate.py [--seed 42] [--out cases]
 """
@@ -22,186 +23,96 @@ from pathlib import Path
 
 import yaml
 
-import integrity
-import patching
+import account
+import faults
+from checkers import rules
 
 ROOT = Path(__file__).parent
 DEFAULT_SEED = 42
-N_MULTI_PER_SIZE = 4          # 4 mixes each of 2, 3 and 4 faults
+N_MULTI_PER_SIZE = 4
 N_CONTROLS = 10
 HELD_OUT = {"single_structural": 2, "single_semantic": 4, "multi": 3, "control": 3}
-HEADER = "# STAND-IN configuration case (simplified; not a real ServiceNow export)\n"
-NAME_TAGS = ["rev A", "v2", "final", "migrated", "reviewed"]
-
-
-# ---------------------------------------------------------------- helpers
-def load_catalog():
-    return integrity.load_yaml(ROOT / "faults" / "catalog.yaml")["faults"]
+HEADER = "# Synthetic account brief (fictional company, people and numbers)\n"
+SRC_HEADER = "# Sources for a synthetic account (fictional company, people and numbers)\n"
 
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16]
 
 
-def canonical(cfg):
-    """Sort the five object lists by id so list position never hints at a planted fault."""
-    cfg = copy.deepcopy(cfg)
-    for t in integrity.OBJECT_TYPES:
-        cfg[t] = sorted(cfg[t], key=lambda o: str(o.get("id")))
-    return cfg
+def changed_ids(a, b):
+    ma, mb = account.object_map(a), account.object_map(b)
+    return {k for k in set(ma) | set(mb) if ma.get(k) != mb.get(k)}
 
 
-def snapshot(doc):
-    """Flatten a document to {(list_key, id): object}; non-list top-level keys keyed by name."""
-    snap = {}
-    for key, val in doc.items():
-        if isinstance(val, list):
-            for item in val:
-                snap[(key, item.get("id") if isinstance(item, dict) else None)] = item
-        else:
-            snap[(key, None)] = val
-    return snap
-
-
-def changed_ids(base, case):
-    """Ids (or top-level key names) whose content differs between two documents."""
-    a, b = snapshot(base), snapshot(case)
-    return {k[1] or k[0] for k in set(a) | set(b) if a.get(k, "<absent>") != b.get(k, "<absent>")}
-
-
-def apply_faults(cfg, reqs, faults):
-    for f in faults:
-        cfg, reqs = patching.apply_patch(cfg, reqs, f["patch"])
-    return cfg, reqs
-
-
-def verify_fault_case(base_cfg, base_reqs, case_cfg, case_reqs, faults):
-    """Return a list of problems (empty = case is valid)."""
+def verify(clean_brief, brief, sources, clean_sources, flist, results):
     problems = []
-    for f in faults:
-        for op in f["patch"]:
-            if not patching.op_applied(case_cfg, case_reqs, op):
-                problems.append(f"{f['id']}: patch op not present: {op}")
-    touched = set().union(*(patching.touched_ids(f["patch"]) for f in faults)) if faults else set()
-    diff = changed_ids(base_cfg, case_cfg) | changed_ids(base_reqs, case_reqs)
-    if diff - touched:
-        problems.append(f"unrelated objects changed: {sorted(diff - touched)}")
-    if touched - diff:
-        problems.append(f"touched objects not actually changed: {sorted(touched - diff)}")
-    fired = {x["check"] for x in integrity.run_all(case_cfg, case_reqs)}
-    expected = {c for f in faults for c in f["integrity_checks"]}
+    if sources != clean_sources:
+        problems.append("sources differ from the clean account")
+    expected_changed = set().union(*(set(r["changed"]) for r in results.values())) if flist else set()
+    diff = changed_ids(clean_brief, brief)
+    if diff != expected_changed:
+        problems.append(f"changed objects {sorted(diff)} != expected {sorted(expected_changed)}")
+    fired = {x["check"] for x in rules.structural(brief, sources)}
+    expected = {c for f in flist for c in f["rule_checks"]}
     if fired != expected:
-        problems.append(f"integrity checks fired {sorted(fired)}, expected {sorted(expected)}")
+        problems.append(f"structural checks fired {sorted(fired)}, expected {sorted(expected)}")
+    if not flist and rules.check(brief, sources)["findings"]:
+        problems.append("rules checker flags a clean control")
+    targets = [t for r in results.values() for t in r["targets"]]
+    if len(targets) != len(set(targets)):
+        problems.append(f"faults share targets: {sorted(targets)}")
     return problems
 
 
-def _strip(o):
-    return {k: v for k, v in o.items() if k not in ("name", "order")}
-
-
-def _ranks(cfg, key, group_by):
-    groups = {}
-    for o in cfg[key]:
-        groups.setdefault(tuple(o.get(g) for g in group_by), []).append(o)
-    return {k: [o["id"] for o in sorted(v, key=lambda o: o["order"])] for k, v in groups.items()}
-
-
-def verify_control_case(base_cfg, base_reqs, case_cfg, case_reqs):
-    """A control may differ from baseline only by object names, uniformly scaled orders, and
-    extra unused roles/groups."""
-    problems = []
-    for t in integrity.OBJECT_TYPES:
-        a = {o["id"]: _strip(o) for o in base_cfg[t]}
-        b = {o["id"]: _strip(o) for o in case_cfg[t]}
-        if a != b:
-            problems.append(f"{t}: content differs beyond name/order")
-    for key, group_by in (("assignment_rules", ["table"]), ("business_rules", ["table", "when"])):
-        if _ranks(base_cfg, key, group_by) != _ranks(case_cfg, key, group_by):
-            problems.append(f"{key}: relative order changed")
-    if base_cfg["tables"] != case_cfg["tables"]:
-        problems.append("tables changed")
-    for key in ("roles", "groups"):
-        if any(x not in case_cfg[key] for x in base_cfg[key]):
-            problems.append(f"{key}: baseline entries lost")
-    if base_reqs != case_reqs:
-        problems.append("requirements changed")
-    if integrity.run_all(case_cfg, case_reqs):
-        problems.append("integrity.py flags a control")
-    return problems
-
-
-def make_control(base_cfg, idx, rng):
-    cfg = copy.deepcopy(base_cfg)
-    if idx == 0:
-        return cfg, {"kind": "identical copy of baseline"}
-    scale = rng.choice([2, 5, 10])
-    tag = rng.choice(NAME_TAGS)
-    extra = rng.random() < 0.5
-    for t in integrity.OBJECT_TYPES:
-        for o in cfg[t]:
-            o["name"] = f"{o['name']} ({tag})"
-            if "order" in o:
-                o["order"] *= scale
-    if extra:
-        cfg["roles"].append({"id": "readonly_auditor", "name": "Read-only auditor"})
-        cfg["groups"].append({"id": "change_advisory", "name": "Change Advisory Board"})
-    return cfg, {"kind": "benign rewording", "name_tag": tag, "order_scale": scale, "extra_unused_role_group": extra}
-
-
-# ---------------------------------------------------------------- case building
-def build_cases(seed=DEFAULT_SEED):
-    base_cfg, base_reqs = integrity.load_baseline()
-    catalog = load_catalog()
-    rng = random.Random(seed)
-    specs = []   # (type, faults, control_info)
-
-    for f in catalog:
-        specs.append(("single", [f], None))
-
-    seen, rejected = set(), 0
+def pick_multi_sets(rng, base_seed):
+    catalog = faults.CATALOG
+    seen, sets = set(), []
     for size in (2, 3, 4):
         made = 0
         while made < N_MULTI_PER_SIZE:
-            faults = sorted(rng.sample(catalog, size), key=lambda f: f["id"])
-            key = tuple(f["id"] for f in faults)
-            targets = [set(f["targets"]) | patching.touched_ids(f["patch"]) for f in faults]
-            if key in seen or any(targets[i] & targets[j] for i in range(size) for j in range(i)):
+            flist = sorted(rng.sample(catalog, size), key=lambda f: f["id"])
+            key = tuple(f["id"] for f in flist)
+            if key in seen:
                 continue
-            cfg, reqs = apply_faults(base_cfg, base_reqs, faults)
-            if verify_fault_case(base_cfg, base_reqs, cfg, reqs, faults):
-                rejected += 1
+            brief, src, facts = account.make_account(base_seed + len(seen))
+            try:
+                b, res = faults.apply_faults(brief, src, facts, flist, base_seed)
+            except (ValueError, StopIteration, IndexError):
+                continue
+            if verify(brief, b, src, src, flist, res):
                 continue
             seen.add(key)
-            specs.append(("multi", faults, None))
+            sets.append(flist)
             made += 1
+    return sets
 
-    for i in range(N_CONTROLS):
-        specs.append(("control", [], i))
 
+def build_cases(seed=DEFAULT_SEED):
+    rng = random.Random(seed)
+    specs = [("single", [f]) for f in faults.CATALOG]
+    specs += [("multi", fl) for fl in pick_multi_sets(rng, seed * 100_000)]
+    specs += [("control", []) for _ in range(N_CONTROLS)]
     rng.shuffle(specs)
     cases = {}
-    for n, (ctype, faults, ctl) in enumerate(specs, start=1):
+    for n, (ctype, flist) in enumerate(specs, start=1):
         cid = f"case_{n:02d}"
-        if ctype == "control":
-            cfg, info = make_control(base_cfg, ctl, rng)
-            reqs = copy.deepcopy(base_reqs)
-            problems = verify_control_case(base_cfg, base_reqs, cfg, reqs)
-        else:
-            info = None
-            cfg, reqs = apply_faults(base_cfg, base_reqs, faults)
-            problems = verify_fault_case(base_cfg, base_reqs, cfg, reqs, faults)
+        acct_seed = seed * 1000 + n
+        clean, src, facts = account.make_account(acct_seed)
+        brief, res = faults.apply_faults(clean, src, facts, flist, acct_seed + 500)
+        problems = verify(clean, brief, src, copy.deepcopy(src), flist, res)
         if problems:
             raise RuntimeError(f"{cid} ({ctype}) failed verification: {problems}")
-        if reqs != base_reqs:
-            raise RuntimeError(f"{cid}: requirements differ from baseline; checkers share baseline requirements")
-        cases[cid] = {"type": ctype, "config": canonical(cfg), "faults": faults, "info": info}
-    return cases, {"multi_candidates_rejected": rejected}
+        cases[cid] = {"type": ctype, "brief": brief, "sources": src, "faults": flist, "results": res}
+    return cases
 
 
 def make_split(cases, seed=DEFAULT_SEED):
     rng = random.Random(seed + 1)
+
     def group(pred):
         return sorted(c for c, v in cases.items() if pred(v))
+
     strata = {
         "single_structural": group(lambda v: v["type"] == "single" and v["faults"][0]["kind"] == "structural"),
         "single_semantic": group(lambda v: v["type"] == "single" and v["faults"][0]["kind"] == "semantic"),
@@ -209,42 +120,38 @@ def make_split(cases, seed=DEFAULT_SEED):
         "control": group(lambda v: v["type"] == "control"),
     }
     held = sorted(c for k, n in HELD_OUT.items() for c in rng.sample(strata[k], n))
-    dev = sorted(set(cases) - set(held))
-    return {"seed": seed, "held_out_per_stratum": HELD_OUT, "development": dev, "held_out": held}
+    return {"seed": seed, "held_out_per_stratum": HELD_OUT, "development": sorted(set(cases) - set(held)),
+            "held_out": held}
 
 
-def ground_truth(cases, split, seed, extra):
+def ground_truth(cases, split, seed):
     held = set(split["held_out"])
     out = {}
     for cid, c in cases.items():
-        entry = {
-            "type": c["type"],
-            "split": "held_out" if cid in held else "development",
-            "faults": [{k: f[k] for k in ("id", "name", "category", "kind", "severity", "subtle", "targets", "violates")}
+        out[cid] = {
+            "type": c["type"], "split": "held_out" if cid in held else "development",
+            "faults": [{"id": f["id"], "name": f["name"], "category": f["category"], "kind": f["kind"],
+                        "severity": f["severity"], "subtle": f["subtle"], "targets": c["results"][f["id"]]["targets"]}
                        for f in c["faults"]],
-            "expected_integrity_checks": sorted({x for f in c["faults"] for x in f["integrity_checks"]}),
+            "expected_rule_checks": sorted({x for f in c["faults"] for x in f["rule_checks"]}),
         }
-        if c["info"] is not None:
-            entry["control_transform"] = c["info"]
-        out[cid] = entry
     return {"meta": {"seed": seed, "n_cases": len(out),
-                     "baseline_config_sha256_16": sha(ROOT / "baseline" / "config.yaml"),
-                     "catalog_sha256_16": sha(ROOT / "faults" / "catalog.yaml"),
-                     "note": "Stand-in configuration. Answer key: never include in any checker input.", **extra},
-            "cases": out}
+                     "note": "Synthetic accounts. Answer key: never include in any checker input."}, "cases": out}
 
 
 def write_all(out_dir, seed=DEFAULT_SEED):
     out = Path(out_dir)
-    cases, extra = build_cases(seed)
+    cases = build_cases(seed)
     split = make_split(cases, seed)
     if out.exists():
-        for p in out.glob("case_*.yaml"):
-            p.unlink()
-    out.mkdir(parents=True, exist_ok=True)
+        for p in out.glob("case_*"):
+            shutil.rmtree(p) if p.is_dir() else p.unlink()
     for cid, c in cases.items():
-        (out / f"{cid}.yaml").write_text(HEADER + yaml.safe_dump(c["config"], sort_keys=False, width=100))
-    (out / "ground_truth.json").write_text(json.dumps(ground_truth(cases, split, seed, extra), indent=2) + "\n")
+        d = out / cid
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "brief.yaml").write_text(HEADER + yaml.safe_dump(c["brief"], sort_keys=False, width=100))
+        (d / "sources.yaml").write_text(SRC_HEADER + yaml.safe_dump(c["sources"], sort_keys=False, width=100))
+    (out / "ground_truth.json").write_text(json.dumps(ground_truth(cases, split, seed), indent=2) + "\n")
     (out / "split.json").write_text(json.dumps(split, indent=2) + "\n")
     return cases, split
 

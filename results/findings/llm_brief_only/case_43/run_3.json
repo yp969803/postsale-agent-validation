@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-25",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor's forward deployed engineer, while the customer's security lead (p04) is the natural owner. The owner may be wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0118822,
+    "num_turns": 2,
+    "duration_ms": 9169,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1011
+  }
+}

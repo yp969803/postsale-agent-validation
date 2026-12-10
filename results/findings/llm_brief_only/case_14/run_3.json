@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-14",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is assigned to the vendor forward deployed engineer (p02). The customer's security lead, Jonas Fischer (p04), would be the expected owner.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-14",
+      "category": "wrong_value",
+      "explanation": "The due date of 2026-01-21 is three days before the kickoff on 2026-01-24. A task from the kickoff call can't be due before the call.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "Sending sandbox access and the data dictionary is assigned to the customer's executive sponsor (p01). This is a technical task that fits a vendor engineer or the customer's IT lead.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-16",
+      "category": "wrong_value",
+      "explanation": "The task is still in progress as of 2026-04-04, well past its 2026-02-09 due date and the 2026-02-21 go-live. The brief doesn't flag it as overdue, and it is inconsistent with a go-live that appears to have happened.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013049100000000001,
+    "num_turns": 2,
+    "duration_ms": 9522,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1128
+  }
+}

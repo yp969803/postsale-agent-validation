@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "The last two complete weeks (7/12: 330, 7/19: 329) average about 330, not 401. The prior average of 520 is right. The change is therefore about -36.5%, not -22.9%. The brief's own open risk says 36.5%.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news item says Tallow and Finch will be integrated 'over the coming quarters'. The brief says 'this year', which is more specific than the source. Oakline's own acquisition of a 60-person team is also a weak expansion signal, since no extra seats or purchase are mentioned.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.014733300000000001,
+    "num_turns": 2,
+    "duration_ms": 10457,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1275
+  }
+}

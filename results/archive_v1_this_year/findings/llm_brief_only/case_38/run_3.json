@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p03, a vendor forward deployed engineer. The customer's security lead (p04, Chloe Larsen) would normally complete and return it.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The claim that the Singapore office will be 'onboarded this year' goes beyond a news item about an office opening. A news item is unlikely to give an onboarding timeline, and only a few weeks of the year remain.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011281800000000002,
+    "num_turns": 2,
+    "duration_ms": 7481,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 952
+  }
+}

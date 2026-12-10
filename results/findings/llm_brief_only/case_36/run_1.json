@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor FDE (p02), while the customer's Security lead (p03, Ana Larsen) is not assigned to any task. The owner is likely wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0212132,
+    "num_turns": 2,
+    "duration_ms": 8532,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1131
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The brief gives ARR as 156000 USD. The order form (contract ORD-6372) says arr_usd is 130000.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011209399999999998,
+    "num_turns": 2,
+    "duration_ms": 8068,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 922
+  }
+}

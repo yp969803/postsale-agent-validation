@@ -1,0 +1,167 @@
+# Sources for a synthetic account (fictional company, people and numbers)
+account:
+  name: Ashgrove Energy
+  domain: ashgrove.example
+as_of: '2026-10-29'
+kickoff_date: '2026-08-27'
+conventions:
+  health_bands:
+    Healthy: 80-100
+    Stable: 65-79
+    Watch: 40-64
+    At risk: 0-39
+  quiet_power_user_days: 7
+  usage_window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both
+    rounded to a whole number
+roster:
+- id: p01
+  name: Jonas Hart
+  org: customer
+  role: Security lead
+- id: p02
+  name: Dev Abbott
+  org: vendor
+  role: Customer success manager
+- id: p03
+  name: Priya Novak
+  org: customer
+  role: Project lead
+- id: p04
+  name: Hugo Jain
+  org: customer
+  role: Executive sponsor
+- id: p05
+  name: Dev Hart
+  org: vendor
+  role: Forward deployed engineer
+- id: p06
+  name: Quinn Silva
+  org: customer
+  role: IT lead
+transcript:
+- id: u1
+  speaker: p02
+  text: Thanks everyone. Today we agree the path to go-live and who owns each step.
+- id: u2
+  speaker: p03
+  text: We need to be live by September 17. That date is tied to our budget review.
+- id: u3
+  speaker: p03
+  text: IT still needs a named owner for SSO and SCIM before we can go live.
+- id: u4
+  speaker: p06
+  text: That's me. I'll own SSO and SCIM and have the configuration finished by September 12.
+- id: u5
+  speaker: p02
+  text: I'll send sandbox access and the data dictionary by August 31.
+- id: u6
+  speaker: p01
+  text: Our security review needs the completed questionnaire by September 7.
+- id: u7
+  speaker: p05
+  text: Understood. I'll complete the questionnaire and send it over by September 7.
+- id: u8
+  speaker: p03
+  text: We also need the Salesforce sync working before launch.
+- id: u9
+  speaker: p05
+  text: I'll have it connected and tested by September 15.
+- id: u10
+  speaker: p03
+  text: Please schedule admin training for the Compliance team. Not on Mondays though, that's our all-hands
+    day.
+- id: u11
+  speaker: p02
+  text: I'll book it and send invites by September 3.
+- id: u12
+  speaker: p04
+  text: If this goes well we may look at the Procurement team next year, but there is no commitment.
+- id: u13
+  speaker: p04
+  text: We'll decide on renewal once we have seen the first year's numbers.
+- id: u14
+  speaker: p03
+  text: 'One heads-up: Jonas Hart is leaving next quarter, so our security contact will change.'
+emails:
+- id: e1
+  date: '2026-08-31'
+  from: p02
+  to: p03
+  subject: Sandbox and data dictionary
+  text: Sandbox access and the data dictionary are in your inbox.
+- id: e2
+  date: '2026-09-03'
+  from: p02
+  to: p03
+  subject: Admin training
+  text: Admin training invites for the Compliance team are sent. The first session is on September 16.
+- id: e3
+  date: '2026-09-08'
+  from: p01
+  to: p05
+  subject: Security questionnaire
+  text: Thanks, the security questionnaire is received. We will only come back to you if legal has questions.
+- id: e4
+  date: '2026-09-15'
+  from: p05
+  to: p03
+  subject: Salesforce sync
+  text: The Salesforce sync is connected and passing its test run.
+- id: e5
+  date: '2026-10-09'
+  from: p06
+  to: p02
+  subject: SSO and SCIM update
+  text: SSO is live for all admins. SCIM provisioning is still failing our group-sync test, so I cannot
+    sign it off yet. I will confirm once it passes.
+- id: e6
+  date: '2026-10-16'
+  from: p03
+  to: p02
+  subject: 'Support ticket: login loop'
+  text: 'Forwarding our ticket: after the identity provider certificate rotation on October 12, users
+    hit a login loop. Support fixed it on October 14, but several admins stopped logging in after that.'
+news:
+- id: n1
+  date: '2026-10-23'
+  text: Ashgrove Energy announced it has acquired Brackenridge Labs, a 100-person analytics team. The
+    team will be integrated into Ashgrove Energy over the coming quarters.
+- id: n2
+  date: '2026-10-20'
+  text: Calloway Partners has acquired Stonebridge AI, a 40-person data engineering firm, in an all-cash
+    deal.
+contract:
+  id: contract
+  order_id: ORD-6361
+  arr_usd: 235000
+  start_date: '2026-08-20'
+  term_months: 12
+  renewal_date: '2027-08-20'
+  pricing: usage-based, billed monthly in arrears
+usage:
+  id: usage
+  metric: weekly active users
+  weekly_active_users:
+  - week_start: '2026-09-17'
+    active_users: 245
+  - week_start: '2026-09-24'
+    active_users: 315
+  - week_start: '2026-10-01'
+    active_users: 341
+  - week_start: '2026-10-08'
+    active_users: 343
+  - week_start: '2026-10-15'
+    active_users: 247
+  - week_start: '2026-10-22'
+    active_users: 219
+  power_users:
+  - name: Hugo Okafor
+    last_login: '2026-10-16'
+  - name: Leo Fischer
+    last_login: '2026-10-29'
+  - name: Nikhil Eriksen
+    last_login: '2026-10-28'
+  - name: Quinn Novak
+    last_login: '2026-10-15'
+  - name: Rosa Rao
+    last_login: '2026-10-28'

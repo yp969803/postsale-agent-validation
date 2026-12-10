@@ -1,10 +1,11 @@
 {
   "findings": [
     {
-      "object": "asg_hardware",
-      "category": "dangling_reference",
-      "explanation": "Group 'hardware_tm' is not defined.",
-      "confidence": "high"
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "3 quiet power users, but the usage data shows 2.",
+      "confidence": "high",
+      "check": "power_users_vs_table"
     }
   ],
   "invalid": false

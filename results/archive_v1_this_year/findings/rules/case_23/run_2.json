@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Score 57 is band Watch, not Stable.",
+      "confidence": "high",
+      "check": "health_band_vs_score"
+    }
+  ],
+  "invalid": false
+}

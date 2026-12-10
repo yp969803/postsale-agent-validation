@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-14",
+      "category": "wrong_value",
+      "explanation": "The due date is Feb 1, 2026 (u6/u7). The brief says Jan 21, which is before the kickoff.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "Priya Jain (p05, vendor CSM) committed to send the sandbox access and data dictionary (u5, e1). The brief assigns it to p01, the customer's executive sponsor.",
+      "confidence": "high"
+    },
+    {
+      "object": "plan",
+      "category": "missing",
+      "explanation": "The brief has no task for scheduling admin training for the Support team. Priya (p05) committed to book it and send invites by Jan 29 (u10/u11). The invites were sent per e2, with the first session on Feb 11. The customer said not to use Mondays.",
+      "confidence": "medium"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The contract's renewal date is 2027-01-17, not 2027-03-02. days_to_renewal is therefore also wrong. It should be 288 days from 2026-04-04, not 332.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0158421,
+    "num_turns": 2,
+    "duration_ms": 11150,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1386
+  }
+}

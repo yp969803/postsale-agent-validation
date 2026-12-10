@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "The usage metrics are wrong. Using the stated window, the current average is (330+329)/2, which rounds to 330. The prior average is (521+519)/2 = 520. The change is about -36.5%. The brief gives a current average of 401 and a change of -22.9%.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says weekly active users are down 36.5%. The brief's own risk section says -22.9%, so the two figures disagree. The 36.5% figure matches the usage data.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news item says the team will be integrated over the coming quarters. The brief says it will be integrated 'this year', which is more specific than the source. The acquisition was also made by Oakline itself, so it is a weak expansion signal.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0134993,
+    "num_turns": 2,
+    "duration_ms": 9039,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1152
+  }
+}

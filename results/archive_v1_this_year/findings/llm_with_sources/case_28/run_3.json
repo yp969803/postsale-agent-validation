@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The brief says Kestrel will be integrated 'this year'. n2 only says 'over the coming quarters'. The expansion signal also leaves out that the sponsor said any Sales Operations expansion next year carries no commitment (u12).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013534000000000001,
+    "num_turns": 2,
+    "duration_ms": 8863,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1155
+  }
+}

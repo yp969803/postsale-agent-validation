@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-15",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by Jonas Tanaka, a vendor forward deployed engineer. A customer-side task like this would belong to Sam Patel, the customer's security lead (p03).",
+      "confidence": "medium"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The kickoff date (2026-06-28) and target go-live (2026-07-19) both fall on Sundays. This is odd for a kickoff call and a launch. One of the dates may be wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0208032,
+    "num_turns": 2,
+    "duration_ms": 9245,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1122
+  }
+}

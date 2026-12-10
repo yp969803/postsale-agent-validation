@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "In u11 the CSM committed to book the training and send invites by May 13. The brief gives a due date of 2026-05-21. The first session was on May 20, which is not the due date.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0279832,
+    "num_turns": 2,
+    "duration_ms": 8375,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 954
+  }
+}

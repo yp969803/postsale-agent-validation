@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-04",
+      "category": "misattributed",
+      "explanation": "Completing the security questionnaire is customer-side work, and the customer has a Security lead (p06, Hugo Jain). It is owned by the vendor's forward deployed engineer (p02), which looks like the wrong owner.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0106674,
+    "num_turns": 2,
+    "duration_ms": 6621,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 890
+  }
+}

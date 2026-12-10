@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "R1",
+      "category": "contradiction",
+      "explanation": "The brief proposes a Monday workshop for admin users. At kickoff (u10) the project lead said admin training must not be on Mondays because that is the customer's all-hands day.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n2 says Nimbus Ledger will be integrated 'over the coming quarters'. The brief says 'this year', which is a firmer timeline than the source gives.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0281072,
+    "num_turns": 2,
+    "duration_ms": 8746,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 976
+  }
+}

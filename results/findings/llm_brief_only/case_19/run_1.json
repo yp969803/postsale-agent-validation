@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "T-12 is due 2026-06-03, three days before the 2026-06-06 kickoff. A task from the kickoff call can't be due before the kickoff. The due date is likely wrong, or the task is misdated.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0187872,
+    "num_turns": 2,
+    "duration_ms": 7816,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 890
+  }
+}

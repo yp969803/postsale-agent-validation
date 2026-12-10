@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The cited evidence (u10) is only a request to schedule admin training for the Support team, and that training was already booked. The usage drop is attributed to a login loop after the certificate rotation, not to an adoption gap. A workshop is therefore not supported as a response.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030249200000000004,
+    "num_turns": 2,
+    "duration_ms": 8986,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1185
+  }
+}

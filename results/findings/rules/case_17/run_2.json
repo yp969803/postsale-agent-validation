@@ -1,4 +1,12 @@
 {
-  "findings": [],
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Usage averages 520 -> 401 differ from the usage data (520 -> 330).",
+      "confidence": "high",
+      "check": "usage_avg_vs_table"
+    }
+  ],
   "invalid": false
 }

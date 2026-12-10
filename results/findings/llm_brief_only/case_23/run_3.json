@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Health band 'Stable' looks inconsistent with a health score of 57 and a 38.5% fall in weekly active users. The brief itself lists this as an at-risk usage alert.",
+      "confidence": "low"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The kickoff date (2026-05-30) and target go-live (2026-06-20) are both Saturdays, which is unusual for a kickoff call and a go-live.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012621600000000002,
+    "num_turns": 2,
+    "duration_ms": 8763,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1085
+  }
+}

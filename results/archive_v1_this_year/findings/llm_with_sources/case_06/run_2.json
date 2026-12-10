@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-03",
+      "category": "misattributed",
+      "explanation": "The kickoff transcript (u11) has Femi Gomez (p04, vendor CSM) book the Finance admin training and send the invites. The brief assigns it to p03, the customer's security lead.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "The questionnaire was due June 6 (u6, u7). The brief gives 2026-05-23, which is before the kickoff.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-29",
+      "category": "wrong_value",
+      "explanation": "Two tasks share the id T-29, the sandbox task and the SSO/SCIM task. The ids are not unique, so the SSO/SCIM task is ambiguous and probably has a wrong id.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "n2 says Vantage Holdings acquired Marlow Software, not Cobalt Freight. The acquisition that involves Cobalt is Nimbus Ledger (n1, 180 people). The brief attributes the wrong acquisition and the wrong headcount to the customer.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0155593,
+    "num_turns": 2,
+    "duration_ms": 9899,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1358
+  }
+}

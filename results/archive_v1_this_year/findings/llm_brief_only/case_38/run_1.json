@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p03, a vendor forward deployed engineer. The customer's security lead (p04) would normally complete and return it, and p04 isn't assigned to any task.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-01",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-09-04 and is still 'in_progress' on 2026-10-23. That is about seven weeks overdue and past the 2026-09-11 target go-live. The brief doesn't flag it as overdue or explain what it means for go-live.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The claim that the 40 staff will be 'onboarded this year' goes beyond a news item about a new office. A news item wouldn't show an onboarding plan or timing.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0221872,
+    "num_turns": 2,
+    "duration_ms": 9124,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1236
+  }
+}

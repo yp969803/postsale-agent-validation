@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "The due date is given as 2026-06-03, which is before the kickoff on June 6. In u11 the owner said they would book the training and send invites by June 11. e2 confirms the invites were sent on June 11.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "n2 says Vantage Holdings acquired Marlow Software, not Brightwater Foods. The brief presents it as a Brightwater acquisition. The real Brightwater signal is n1, which says it acquired Nimbus Ledger, a 70-person team. The customer's u12 mention of possibly adding the Operations team has no commitment behind it.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0296732,
+    "num_turns": 2,
+    "duration_ms": 8531,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1125
+  }
+}

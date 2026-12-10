@@ -1,0 +1,133 @@
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Saltmarsh Media
+  domain: saltmarsh.example
+as_of: '2026-10-31'
+people:
+- id: p01
+  name: Grace Mensah
+  org: vendor
+  role: Forward deployed engineer
+- id: p02
+  name: Hugo Gomez
+  org: customer
+  role: IT lead
+- id: p03
+  name: Omar Mensah
+  org: customer
+  role: Security lead
+- id: p04
+  name: Femi Jain
+  org: vendor
+  role: Customer success manager
+- id: p05
+  name: Ana Dalton
+  org: customer
+  role: Project lead
+- id: p06
+  name: Dev Ito
+  org: customer
+  role: Executive sponsor
+plan:
+  kickoff_date: '2026-08-22'
+  target_go_live: '2026-09-19'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-05
+    title: Schedule admin training for the Support team
+    owner: p04
+    due: '2026-08-29'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-16
+    title: Send sandbox access and the data dictionary
+    owner: p04
+    due: '2026-08-20'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-26
+    title: Complete and return the security questionnaire
+    owner: p01
+    due: '2026-08-31'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+  - id: T-27
+    title: Connect and test the Dynamics 365 sync
+    owner: p01
+    due: '2026-09-11'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-37
+    title: Finish SSO and SCIM configuration
+    owner: p02
+    due: '2026-09-05'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 798
+  current_avg: 480
+  change_pct: -39.8
+  power_users_quiet: 2
+  health_score: 61
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-08-15'
+  days_to_renewal: 288
+  arr_usd: 320000
+  champion: p05
+  exec_sponsor: p06
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 39.8% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Dovetail Metrics, a 140-person customer insights team, to be integrated over the coming
+    quarters
+  company: Dovetail Metrics
+  headcount: 140
+  evidence:
+  - n2

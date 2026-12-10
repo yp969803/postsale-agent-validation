@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "dangling_reference",
+      "explanation": "Cites evidence id u79, which does not exist in the kickoff transcript (it ends at u14).",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The brief says the executive sponsor confirmed they intend to renew. In u13 they said only that they will decide on renewal after seeing the first year's numbers. Renewal intent is undecided.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0295792,
+    "num_turns": 2,
+    "duration_ms": 9257,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1110
+  }
+}

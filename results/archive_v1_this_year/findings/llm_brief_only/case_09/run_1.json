@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The cause of the usage drop is a login loop after the certificate rotation. An adoption workshop is not tied to that cause. Its only evidence, u10, appears to be the admin training scheduling line, so it doesn't support this action.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0204832,
+    "num_turns": 2,
+    "duration_ms": 9083,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1064
+  }
+}

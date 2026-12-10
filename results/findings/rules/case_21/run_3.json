@@ -1,40 +1,25 @@
 {
   "findings": [
     {
-      "object": "asg_hardware",
-      "category": "conflict",
-      "explanation": "Assignment rules ['asg_hardware', 'asg_software'] on 'incident' share order 20; first match is ambiguous.",
-      "confidence": "high"
-    },
-    {
-      "object": "asg_software",
-      "category": "conflict",
-      "explanation": "Assignment rules ['asg_hardware', 'asg_software'] on 'incident' share order 20; first match is ambiguous.",
-      "confidence": "high"
-    },
-    {
-      "object": "sla_resolution_p5",
-      "category": "missing",
-      "explanation": "No resolution SLA for P5 incidents.",
-      "confidence": "high"
-    },
-    {
-      "object": "sla_resolution_p5",
+      "object": "T-06",
       "category": "dangling_reference",
-      "explanation": "REQ-03 points to 'sla_resolution_p5', which does not exist.",
-      "confidence": "high"
+      "explanation": "Evidence 'u70' does not exist in the sources.",
+      "confidence": "high",
+      "check": "dangling_evidence"
     },
     {
-      "object": "apr_tier3",
-      "category": "conflict",
-      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
-      "confidence": "high"
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "-21.6% does not follow from 628 to 402 (-36.0%).",
+      "confidence": "high",
+      "check": "change_pct_arith"
     },
     {
-      "object": "apr_tier4",
-      "category": "conflict",
-      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
-      "confidence": "high"
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "The cited news does not mention Quartz Mobility.",
+      "confidence": "medium",
+      "check": "h_expansion_names_account"
     }
   ],
   "invalid": false

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "R1",
+      "category": "contradiction",
+      "explanation": "R1 proposes Monday for the admin workshop. At kickoff (u10) the project lead said admin training should not be on Mondays because that is the customer's all-hands day.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0114298,
+    "num_turns": 2,
+    "duration_ms": 6974,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 945
+  }
+}

@@ -1,0 +1,319 @@
+Below is an account status brief, as YAML, written by an AI agent for a customer success team after a B2B software sale. It has a launch plan taken from a kickoff call, a usage-risk alert, a renewal summary and an expansion signal. Tasks and claims cite evidence ids (u = kickoff call line, e = email, n = news item, plus "contract" and "usage"). After the brief are the sources it was written from: the kickoff transcript, emails, news, the order form, usage data, the roster and the conventions to apply.
+
+Check every claim in the brief against the sources. Look for mistakes of any kind: wrong dates, numbers, owners or statuses; commitments or risks the sources show that the brief leaves out; claims the sources do not support or that are stronger than the sources say; evidence that does not say what is claimed; and recommendations that go against something the customer said. A claim can be wrong even when the brief is internally consistent.
+
+Categories:
+- missing: something that should be in the brief is absent
+- wrong_value: a date, number, status or other value is incorrect
+- unsupported: a claim, task or signal that is invented, or stronger than what the evidence says
+- dangling_reference: refers to a person or evidence id that does not exist
+- contradiction: the brief contradicts itself, a stated convention, or something the customer said
+- misattributed: assigned to the wrong person, company or source
+
+The objects you can name are: "plan" (kickoff date, go-live date), each task id (for example T-07), "risk" (the usage metrics, health score and cause), each recommended action id (R1, R2), "renewal" (renewal date, ARR, people, intent and open risks) and "expansion". If the problem is that something is missing, name the closest object: "plan" for a missing task, "renewal" for a missing open risk.
+
+For each problem give: the id of the affected object, one category, a short explanation, and your confidence (low, medium or high).
+The brief may or may not contain problems. Report only problems you believe are real; do not list anything you conclude is fine. If you find none, return an empty list.
+
+=== BRIEF ===
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Tidewell Retail
+  domain: tidewell.example
+as_of: '2026-07-23'
+people:
+- id: p01
+  name: Sam Dalton
+  org: customer
+  role: Project lead
+- id: p02
+  name: Dev Dalton
+  org: vendor
+  role: Customer success manager
+- id: p03
+  name: Ana Fischer
+  org: customer
+  role: IT lead
+- id: p04
+  name: Leo Gomez
+  org: customer
+  role: Executive sponsor
+- id: p05
+  name: Kira Bianchi
+  org: customer
+  role: Security lead
+- id: p06
+  name: Elena Hart
+  org: vendor
+  role: Forward deployed engineer
+plan:
+  kickoff_date: '2026-05-07'
+  target_go_live: '2026-06-11'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-01
+    title: Connect and test the Dynamics 365 sync
+    owner: p06
+    due: '2026-05-27'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-03
+    title: Send sandbox access and the data dictionary
+    owner: p02
+    due: '2026-05-10'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-12
+    title: Schedule admin training for the Finance team
+    owner: p02
+    due: '2026-05-21'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-14
+    title: Finish SSO and SCIM configuration
+    owner: p03
+    due: '2026-05-22'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-23
+    title: Complete and return the security questionnaire
+    owner: p06
+    due: '2026-05-15'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 609
+  current_avg: 408
+  change_pct: -33.0
+  power_users_quiet: 2
+  health_score: 57
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-04-30'
+  days_to_renewal: 281
+  arr_usd: 80000
+  champion: p01
+  exec_sponsor: p04
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 33.0% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Kestrel Analytics, a 140-person customer insights team, to be integrated this year
+  company: Kestrel Analytics
+  headcount: 140
+  evidence:
+  - n2
+
+
+=== SOURCES ===
+# Sources for a synthetic account (fictional company, people and numbers)
+account:
+  name: Tidewell Retail
+  domain: tidewell.example
+as_of: '2026-07-23'
+kickoff_date: '2026-05-07'
+conventions:
+  health_bands:
+    Healthy: 80-100
+    Stable: 65-79
+    Watch: 40-64
+    At risk: 0-39
+  quiet_power_user_days: 7
+  usage_window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both
+    rounded to a whole number
+roster:
+- id: p01
+  name: Sam Dalton
+  org: customer
+  role: Project lead
+- id: p02
+  name: Dev Dalton
+  org: vendor
+  role: Customer success manager
+- id: p03
+  name: Ana Fischer
+  org: customer
+  role: IT lead
+- id: p04
+  name: Leo Gomez
+  org: customer
+  role: Executive sponsor
+- id: p05
+  name: Kira Bianchi
+  org: customer
+  role: Security lead
+- id: p06
+  name: Elena Hart
+  org: vendor
+  role: Forward deployed engineer
+transcript:
+- id: u1
+  speaker: p02
+  text: Thanks everyone. Today we agree the path to go-live and who owns each step.
+- id: u2
+  speaker: p01
+  text: We need to be live by June 11. That date is tied to our budget review.
+- id: u3
+  speaker: p01
+  text: IT still needs a named owner for SSO and SCIM before we can go live.
+- id: u4
+  speaker: p03
+  text: That's me. I'll own SSO and SCIM and have the configuration finished by May 22.
+- id: u5
+  speaker: p02
+  text: I'll send sandbox access and the data dictionary by May 10.
+- id: u6
+  speaker: p05
+  text: Our security review needs the completed questionnaire by May 15.
+- id: u7
+  speaker: p06
+  text: Understood. I'll complete the questionnaire and send it over by May 15.
+- id: u8
+  speaker: p01
+  text: We also need the Dynamics 365 sync working before launch.
+- id: u9
+  speaker: p06
+  text: I'll have it connected and tested by May 27.
+- id: u10
+  speaker: p01
+  text: Please schedule admin training for the Finance team. Not on Mondays though, that's our all-hands
+    day.
+- id: u11
+  speaker: p02
+  text: I'll book it and send invites by May 13.
+- id: u12
+  speaker: p04
+  text: If this goes well we may look at the Procurement team next year, but there is no commitment.
+- id: u13
+  speaker: p04
+  text: We'll decide on renewal once we have seen the first year's numbers.
+- id: u14
+  speaker: p01
+  text: 'One heads-up: Kira Bianchi is leaving next quarter, so our security contact will change.'
+emails:
+- id: e1
+  date: '2026-05-10'
+  from: p02
+  to: p01
+  subject: Sandbox and data dictionary
+  text: Sandbox access and the data dictionary are in your inbox.
+- id: e2
+  date: '2026-05-13'
+  from: p02
+  to: p01
+  subject: Admin training
+  text: Admin training invites for the Finance team are sent. The first session is on May 20.
+- id: e3
+  date: '2026-05-16'
+  from: p05
+  to: p06
+  subject: Security questionnaire
+  text: Thanks, the security questionnaire is received. We will only come back to you if legal has questions.
+- id: e4
+  date: '2026-05-27'
+  from: p06
+  to: p01
+  subject: Dynamics 365 sync
+  text: The Dynamics 365 sync is connected and passing its test run.
+- id: e5
+  date: '2026-07-03'
+  from: p03
+  to: p02
+  subject: SSO and SCIM update
+  text: SSO is live for all admins. SCIM provisioning is still failing our group-sync test, so I cannot
+    sign it off yet. I will confirm once it passes.
+- id: e6
+  date: '2026-07-10'
+  from: p01
+  to: p02
+  subject: 'Support ticket: login loop'
+  text: 'Forwarding our ticket: after the identity provider certificate rotation on July 6, users hit
+    a login loop. Support fixed it on July 8, but several admins stopped logging in after that.'
+news:
+- id: n1
+  date: '2026-07-14'
+  text: Eastfield Corp has acquired Pennant Data, a 50-person risk modelling firm, in an all-cash deal.
+- id: n2
+  date: '2026-07-17'
+  text: Tidewell Retail announced it has acquired Kestrel Analytics, a 140-person customer insights team.
+    The team will be integrated into Tidewell Retail over the coming quarters.
+contract:
+  id: contract
+  order_id: ORD-5324
+  arr_usd: 80000
+  start_date: '2026-04-30'
+  term_months: 12
+  renewal_date: '2027-04-30'
+  pricing: usage-based, billed monthly in arrears
+usage:
+  id: usage
+  metric: weekly active users
+  weekly_active_users:
+  - week_start: '2026-06-11'
+    active_users: 427
+  - week_start: '2026-06-18'
+    active_users: 549
+  - week_start: '2026-06-25'
+    active_users: 611
+  - week_start: '2026-07-02'
+    active_users: 607
+  - week_start: '2026-07-09'
+    active_users: 421
+  - week_start: '2026-07-16'
+    active_users: 394
+  power_users:
+  - name: Dev Chen
+    last_login: '2026-07-12'
+  - name: Grace Rao
+    last_login: '2026-07-21'
+  - name: Priya Ito
+    last_login: '2026-07-23'
+  - name: Quinn Larsen
+    last_login: '2026-07-20'
+  - name: Quinn Rao
+    last_login: '2026-07-14'
+

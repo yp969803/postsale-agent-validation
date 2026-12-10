@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "misattributed",
+      "explanation": "In the kickoff call (u9) Tara Kowalski (p03) committed to connect and test the Salesforce sync by July 24, and e4 was sent by p03. The brief assigns the task to p02 (Rosa Patel).",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0295692,
+    "num_turns": 2,
+    "duration_ms": 9819,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1113
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-01",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 is not in the roster. The transcript (u7) shows Rosa Eriksen (p06) took the questionnaire.",
+      "confidence": "high"
+    },
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "A health score of 55 falls in the Watch band (40-64), not Stable (65-79). The Stable label also understates a 34.6% drop in weekly active users.",
+      "confidence": "high"
+    },
+    {
+      "object": "R1",
+      "category": "contradiction",
+      "explanation": "The workshop is proposed for Monday. The customer said in u10 that training must not be on Mondays because that is their all-hands day.",
+      "confidence": "high"
+    },
+    {
+      "object": "plan",
+      "category": "missing",
+      "explanation": "The brief has no task for admin training for the Sales Operations team. Femi Silva (p02) committed in u11 to book it and send invites by July 4, and email e2 says the invites were sent with the first session on July 15.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.029889199999999998,
+    "num_turns": 2,
+    "duration_ms": 9579,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1163
+  }
+}

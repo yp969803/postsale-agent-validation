@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "T-23 is marked done. Hugo's 8 July email (e5) says SCIM provisioning is still failing the group-sync test and he cannot sign it off. Only SSO is live, so the task is still open. The brief's own open risks also list SCIM as failing.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The signal is Oakline's own acquisition of Dovetail Metrics. That is not evidence of expansion demand for the vendor's product. The only expansion statement from the customer is u12, which says the Sales Operations team may be considered next year with no commitment, and the brief omits it. The news also says integration will happen over the coming quarters, not 'this year'.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.032067200000000004,
+    "num_turns": 2,
+    "duration_ms": 11053,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1368
+  }
+}

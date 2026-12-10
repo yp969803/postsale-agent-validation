@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "misattributed",
+      "explanation": "The customer has to complete the security questionnaire, and the customer's security lead (p01, Femi Hart) would normally own it. The task is assigned to the vendor FDE (p02) instead.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login issue stems from an identity provider certificate rotation. The IT lead (p04) would be the better contact for it, not the project lead (p03).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0122367,
+    "num_turns": 2,
+    "duration_ms": 8600,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1047
+  }
+}

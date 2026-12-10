@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The brief says usage fell because of a pricing dispute with the finance team. No source says this. e6 points to a login loop after the July 27 certificate rotation, and several admins stopped logging in after Support's fix on July 29. The drop begins in the week of July 30.",
+      "confidence": "high"
+    },
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The health score of 62 does not appear in any source. It is only consistent with the Watch band by convention.",
+      "confidence": "low"
+    },
+    {
+      "object": "renewal",
+      "category": "missing",
+      "explanation": "The open risks leave out the post-certificate-rotation login problems, where several admins stopped logging in (e6). This is the likely cause of the usage drop and is a renewal risk because the sponsor will decide on first-year usage.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.014351500000000001,
+    "num_turns": 2,
+    "duration_ms": 10124,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1237
+  }
+}

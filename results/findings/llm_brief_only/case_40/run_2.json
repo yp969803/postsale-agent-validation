@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-26",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by vendor FDE Grace Mensah (p01). The customer's security lead (Omar Mensah, p03) looks like the right owner, and the surname match suggests the two people were confused.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-37",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-09-05 and is still 'in_progress' on 2026-10-31. It is overdue, and the go-live target of 2026-09-19 has already passed. The brief doesn't flag the slip or say whether go-live happened.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012432000000000002,
+    "num_turns": 2,
+    "duration_ms": 7890,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1066
+  }
+}

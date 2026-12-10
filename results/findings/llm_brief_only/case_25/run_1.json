@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-01",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 is not in the people list. A security questionnaire would normally belong to the security lead (p05).",
+      "confidence": "high"
+    },
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-07-12, before the go-live target of 2026-07-20, but is still in_progress at the 2026-08-31 as_of date. The brief also says SCIM is still failing. The plan does not flag it as overdue or note that go-live slipped.",
+      "confidence": "low"
+    },
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "A 34.6% weekly-active-user drop with quiet power users and admins who stopped logging in is labelled health band 'Stable' at a score of 55. That band looks inconsistent with the stated risk.",
+      "confidence": "low"
+    },
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The stated cause is a login loop after a certificate rotation, not a lack of adoption. A workshop for admin users does not address that cause, so the action looks weakly supported.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0201252,
+    "num_turns": 2,
+    "duration_ms": 9102,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1049
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-16",
+      "category": "wrong_value",
+      "explanation": "The due date is wrong. In u5 the CSM committed to send sandbox access and the data dictionary by August 26. The brief says 2026-08-20, which is before the kickoff on 08-22. Email e1 confirms it was sent on 08-26.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0280412,
+    "num_turns": 2,
+    "duration_ms": 8788,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 955
+  }
+}

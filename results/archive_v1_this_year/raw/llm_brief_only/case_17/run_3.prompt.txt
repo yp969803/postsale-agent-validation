@@ -1,0 +1,150 @@
+Below is an account status brief, as YAML, written by an AI agent for a customer success team after a B2B software sale. It has a launch plan taken from a kickoff call, a usage-risk alert, a renewal summary and an expansion signal. Tasks and claims cite evidence ids (u = kickoff call line, e = email, n = news item); you cannot see that evidence.
+
+Review the brief for mistakes of any kind: values that are inconsistent with each other, impossible dates or numbers, people in the wrong role, claims that look invented or overstated, and anything else that looks wrong. Report only what you can tell from the brief itself.
+
+Categories:
+- missing: something that should be in the brief is absent
+- wrong_value: a date, number, status or other value is incorrect
+- unsupported: a claim, task or signal that is invented, or stronger than what the evidence says
+- dangling_reference: refers to a person or evidence id that does not exist
+- contradiction: the brief contradicts itself, a stated convention, or something the customer said
+- misattributed: assigned to the wrong person, company or source
+
+The objects you can name are: "plan" (kickoff date, go-live date), each task id (for example T-07), "risk" (the usage metrics, health score and cause), each recommended action id (R1, R2), "renewal" (renewal date, ARR, people, intent and open risks) and "expansion". If the problem is that something is missing, name the closest object: "plan" for a missing task, "renewal" for a missing open risk.
+
+For each problem give: the id of the affected object, one category, a short explanation, and your confidence (low, medium or high).
+The brief may or may not contain problems. Report only problems you believe are real; do not list anything you conclude is fine. If you find none, return an empty list.
+
+=== BRIEF ===
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Oakline Payments
+  domain: oakline.example
+as_of: '2026-07-26'
+people:
+- id: p01
+  name: Nikhil Silva
+  org: customer
+  role: IT lead
+- id: p02
+  name: Kira Abbott
+  org: vendor
+  role: Customer success manager
+- id: p03
+  name: Hugo Tanaka
+  org: customer
+  role: Executive sponsor
+- id: p04
+  name: Chloe Hart
+  org: customer
+  role: Security lead
+- id: p05
+  name: Ana Kowalski
+  org: vendor
+  role: Forward deployed engineer
+- id: p06
+  name: Nikhil Abbott
+  org: customer
+  role: Project lead
+plan:
+  kickoff_date: '2026-05-17'
+  target_go_live: '2026-06-14'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-08
+    title: Connect and test the Salesforce sync
+    owner: p05
+    due: '2026-06-04'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-14
+    title: Send sandbox access and the data dictionary
+    owner: p02
+    due: '2026-05-19'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-24
+    title: Schedule admin training for the Operations team
+    owner: p02
+    due: '2026-05-22'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-36
+    title: Complete and return the security questionnaire
+    owner: p05
+    due: '2026-05-25'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+  - id: T-37
+    title: Finish SSO and SCIM configuration
+    owner: p01
+    due: '2026-05-30'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 520
+  current_avg: 401
+  change_pct: -22.9
+  power_users_quiet: 2
+  health_score: 55
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-05-10'
+  days_to_renewal: 288
+  arr_usd: 355000
+  champion: p06
+  exec_sponsor: p03
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 36.5% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Tallow and Finch, a 60-person customer insights team, to be integrated this year
+  company: Tallow and Finch
+  headcount: 60
+  evidence:
+  - n1
+

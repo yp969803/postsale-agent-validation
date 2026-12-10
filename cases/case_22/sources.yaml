@@ -1,0 +1,166 @@
+# Sources for a synthetic account (fictional company, people and numbers)
+account:
+  name: Summit Row Hotels
+  domain: summitrow.example
+as_of: '2026-08-12'
+kickoff_date: '2026-06-10'
+conventions:
+  health_bands:
+    Healthy: 80-100
+    Stable: 65-79
+    Watch: 40-64
+    At risk: 0-39
+  quiet_power_user_days: 7
+  usage_window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both
+    rounded to a whole number
+roster:
+- id: p01
+  name: Dev Chen
+  org: customer
+  role: Project lead
+- id: p02
+  name: Nikhil Chen
+  org: vendor
+  role: Customer success manager
+- id: p03
+  name: Maya Ito
+  org: customer
+  role: Security lead
+- id: p04
+  name: Elena Silva
+  org: vendor
+  role: Forward deployed engineer
+- id: p05
+  name: Quinn Eriksen
+  org: customer
+  role: Executive sponsor
+- id: p06
+  name: Tara Silva
+  org: customer
+  role: IT lead
+transcript:
+- id: u1
+  speaker: p02
+  text: Thanks everyone. Today we agree the path to go-live and who owns each step.
+- id: u2
+  speaker: p01
+  text: We need to be live by July 1. That date is tied to our budget review.
+- id: u3
+  speaker: p01
+  text: IT still needs a named owner for SSO and SCIM before we can go live.
+- id: u4
+  speaker: p06
+  text: That's me. I'll own SSO and SCIM and have the configuration finished by June 22.
+- id: u5
+  speaker: p02
+  text: I'll send sandbox access and the data dictionary by June 12.
+- id: u6
+  speaker: p03
+  text: Our security review needs the completed questionnaire by June 21.
+- id: u7
+  speaker: p04
+  text: Understood. I'll complete the questionnaire and send it over by June 21.
+- id: u8
+  speaker: p01
+  text: We also need the Salesforce sync working before launch.
+- id: u9
+  speaker: p04
+  text: I'll have it connected and tested by June 27.
+- id: u10
+  speaker: p01
+  text: Please schedule admin training for the Support team. Not on Mondays though, that's our all-hands
+    day.
+- id: u11
+  speaker: p02
+  text: I'll book it and send invites by June 16.
+- id: u12
+  speaker: p05
+  text: If this goes well we may look at the Compliance team next year, but there is no commitment.
+- id: u13
+  speaker: p05
+  text: We'll decide on renewal once we have seen the first year's numbers.
+- id: u14
+  speaker: p01
+  text: 'One heads-up: Maya Ito is leaving next quarter, so our security contact will change.'
+emails:
+- id: e1
+  date: '2026-06-12'
+  from: p02
+  to: p01
+  subject: Sandbox and data dictionary
+  text: Sandbox access and the data dictionary are in your inbox.
+- id: e2
+  date: '2026-06-16'
+  from: p02
+  to: p01
+  subject: Admin training
+  text: Admin training invites for the Support team are sent. The first session is on June 24.
+- id: e3
+  date: '2026-06-22'
+  from: p03
+  to: p04
+  subject: Security questionnaire
+  text: Thanks, the security questionnaire is received. We will only come back to you if legal has questions.
+- id: e4
+  date: '2026-06-27'
+  from: p04
+  to: p01
+  subject: Salesforce sync
+  text: The Salesforce sync is connected and passing its test run.
+- id: e5
+  date: '2026-07-23'
+  from: p06
+  to: p02
+  subject: SSO and SCIM update
+  text: SSO is live for all admins. SCIM provisioning is still failing our group-sync test, so I cannot
+    sign it off yet. I will confirm once it passes.
+- id: e6
+  date: '2026-07-30'
+  from: p01
+  to: p02
+  subject: 'Support ticket: login loop'
+  text: 'Forwarding our ticket: after the identity provider certificate rotation on July 26, users hit
+    a login loop. Support fixed it on July 28, but several admins stopped logging in after that.'
+news:
+- id: n1
+  date: '2026-08-06'
+  text: Summit Row Hotels announced it has acquired Mossbank Data, a 120-person data engineering team.
+    The team will be integrated into Summit Row Hotels over the coming quarters.
+- id: n2
+  date: '2026-08-03'
+  text: Redfern Group has acquired Alder Cloud, a 50-person analytics firm, in an all-cash deal.
+contract:
+  id: contract
+  order_id: ORD-7431
+  arr_usd: 225000
+  start_date: '2026-06-03'
+  term_months: 12
+  renewal_date: '2027-06-03'
+  pricing: usage-based, billed monthly in arrears
+usage:
+  id: usage
+  metric: weekly active users
+  weekly_active_users:
+  - week_start: '2026-07-01'
+    active_users: 476
+  - week_start: '2026-07-08'
+    active_users: 612
+  - week_start: '2026-07-15'
+    active_users: 666
+  - week_start: '2026-07-22'
+    active_users: 679
+  - week_start: '2026-07-29'
+    active_users: 481
+  - week_start: '2026-08-05'
+    active_users: 458
+  power_users:
+  - name: Dev Quintero
+    last_login: '2026-07-31'
+  - name: Dev Silva
+    last_login: '2026-08-09'
+  - name: Grace Okafor
+    last_login: '2026-08-09'
+  - name: Quinn Chen
+    last_login: '2026-08-09'
+  - name: Tara Quintero
+    last_login: '2026-08-03'

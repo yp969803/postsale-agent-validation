@@ -1,34 +1,25 @@
 {
   "findings": [
     {
-      "object": "asg_fallback",
-      "category": "missing",
-      "explanation": "No fallback assignment rule for incidents.",
-      "confidence": "high"
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Usage averages 318 -> 296 differ from the usage data (318 -> 222).",
+      "confidence": "high",
+      "check": "usage_avg_vs_table"
     },
     {
-      "object": "sla_resolution_p5",
-      "category": "missing",
-      "explanation": "No resolution SLA for P5 incidents.",
-      "confidence": "high"
+      "object": "T-05",
+      "category": "unsupported",
+      "explanation": "No word of the task title appears in the evidence it cites.",
+      "confidence": "medium",
+      "check": "h_task_words"
     },
     {
-      "object": "asg_fallback",
-      "category": "dangling_reference",
-      "explanation": "REQ-06 points to 'asg_fallback', which does not exist.",
-      "confidence": "high"
-    },
-    {
-      "object": "sla_resolution_p5",
-      "category": "dangling_reference",
-      "explanation": "REQ-03 points to 'sla_resolution_p5', which does not exist.",
-      "confidence": "high"
-    },
-    {
-      "object": "apr_new_vendor",
-      "category": "missing",
-      "explanation": "Approval rule is active, not auto-approve, and lists no approvers.",
-      "confidence": "high"
+      "object": "T-05",
+      "category": "misattributed",
+      "explanation": "The owner is not a speaker or email party in the evidence the task cites.",
+      "confidence": "medium",
+      "check": "h_owner_in_evidence"
     }
   ],
   "invalid": false

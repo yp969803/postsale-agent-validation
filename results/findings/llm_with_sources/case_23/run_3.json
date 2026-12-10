@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "The health score of 57 falls in the Watch band (40-64) under the stated conventions. The brief labels it Stable (65-79).",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011551099999999998,
+    "num_turns": 2,
+    "duration_ms": 7344,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 957
+  }
+}

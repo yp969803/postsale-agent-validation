@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Health band is 'Stable' at a score of 57, despite a 38.5% drop in weekly active users and two quiet power users. The band looks inconsistent with the stated risk.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-09",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the forward deployed engineer (p06). A security questionnaire would more plausibly belong to the customer success manager, or to the customer's security lead (p04) if the customer completes it.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-13",
+      "category": "wrong_value",
+      "explanation": "T-13 was due 2026-06-15 and is still 'in_progress' as of 2026-08-01, with no sign it is overdue. The go-live target of 2026-06-20 has also passed. The plan does not reflect that SCIM is still failing.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.015000399999999999,
+    "num_turns": 2,
+    "duration_ms": 10428,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1323
+  }
+}

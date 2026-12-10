@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-35",
+      "category": "dangling_reference",
+      "explanation": "Owner p15 is not in the roster. In the kickoff (u5) Rosa Silva (p03) committed to send sandbox access and the data dictionary.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n2 says Lumen Route will be integrated 'over the coming quarters'. The brief says 'this year', which is a timeframe the source does not give. The brief also leaves out that the Sales Operations expansion mentioned in u12 comes with no commitment.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0135477,
+    "num_turns": 2,
+    "duration_ms": 8286,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1156
+  }
+}

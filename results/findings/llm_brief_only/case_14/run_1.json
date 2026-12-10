@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-14",
+      "category": "wrong_value",
+      "explanation": "The due date of 2026-01-21 falls before the kickoff on 2026-01-24. A task taken from the kickoff call can't be due before that call.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "The executive sponsor (p01) owns a hands-on task to send sandbox access and the data dictionary. That looks like work for the vendor engineer or the customer IT lead.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.018785200000000002,
+    "num_turns": 2,
+    "duration_ms": 7287,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 915
+  }
+}

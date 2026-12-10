@@ -1,11 +1,4 @@
 {
-  "findings": [
-    {
-      "object": "apr_new_vendor",
-      "category": "missing",
-      "explanation": "Approval rule is active, not auto-approve, and lists no approvers.",
-      "confidence": "high"
-    }
-  ],
+  "findings": [],
   "invalid": false
 }

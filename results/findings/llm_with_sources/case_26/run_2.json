@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "The last two complete weeks (Aug 3 and Aug 10) average (229+215)/2 = 222, not 296. The change is about -30.2%, not -6.9%. The renewal open risk says -30.2%, so the brief contradicts itself.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-02",
+      "category": "wrong_value",
+      "explanation": "The Dynamics 365 sync was committed for June 26 (u9), and e4 is dated June 26. The brief gives a due date of 2026-07-04.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-05",
+      "category": "unsupported",
+      "explanation": "No one in the kickoff call or the emails agreed to a data-quality audit of the customer's warehouse. u10 is about admin training. The task, its owner and its due date are invented.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-12",
+      "category": "missing",
+      "explanation": "The brief lists T-12 as in progress but it has no note that the customer committed to June 21 and that date is long past. This is minor and only borderline.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.015308,
+    "num_turns": 2,
+    "duration_ms": 10126,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1332
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is completed and returned by the customer. It is owned by vendor FDE p02, and the customer security lead p05 would be the expected owner.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-30",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-05-31, before the 2026-06-07 go-live, and is still in_progress as of 2026-07-19. This overdue status is not reflected in the plan, and the go-live date appears to have passed without SSO/SCIM complete.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0131053,
+    "num_turns": 2,
+    "duration_ms": 8611,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1133
+  }
+}

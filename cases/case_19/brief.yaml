@@ -1,0 +1,133 @@
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Brightwater Foods
+  domain: brightwater.example
+as_of: '2026-08-22'
+people:
+- id: p01
+  name: Dev Kowalski
+  org: customer
+  role: Security lead
+- id: p02
+  name: Nikhil Hart
+  org: customer
+  role: IT lead
+- id: p03
+  name: Kira Gomez
+  org: customer
+  role: Project lead
+- id: p04
+  name: Dev Patel
+  org: customer
+  role: Executive sponsor
+- id: p05
+  name: Grace Abbott
+  org: vendor
+  role: Forward deployed engineer
+- id: p06
+  name: Nikhil Okafor
+  org: vendor
+  role: Customer success manager
+plan:
+  kickoff_date: '2026-06-06'
+  target_go_live: '2026-07-11'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-08
+    title: Finish SSO and SCIM configuration
+    owner: p02
+    due: '2026-06-21'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-12
+    title: Schedule admin training for the Procurement team
+    owner: p06
+    due: '2026-06-03'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-14
+    title: Connect and test the HubSpot sync
+    owner: p05
+    due: '2026-06-24'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-29
+    title: Complete and return the security questionnaire
+    owner: p05
+    due: '2026-06-14'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+  - id: T-34
+    title: Send sandbox access and the data dictionary
+    owner: p06
+    due: '2026-06-10'
+    status: done
+    evidence:
+    - u5
+    - e1
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 812
+  current_avg: 546
+  change_pct: -32.8
+  power_users_quiet: 2
+  health_score: 55
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-05-30'
+  days_to_renewal: 281
+  arr_usd: 395000
+  champion: p03
+  exec_sponsor: p04
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 32.8% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Marlow Software, a 90-person data engineering team, to be integrated over the coming
+    quarters
+  company: Marlow Software
+  headcount: 90
+  evidence:
+  - n2

@@ -1,0 +1,132 @@
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Harborline Logistics
+  domain: harborline.example
+as_of: '2026-09-19'
+people:
+- id: p01
+  name: Nikhil Quintero
+  org: customer
+  role: Executive sponsor
+- id: p02
+  name: Elena Gomez
+  org: customer
+  role: Project lead
+- id: p03
+  name: Rosa Silva
+  org: vendor
+  role: Customer success manager
+- id: p04
+  name: Tara Abbott
+  org: vendor
+  role: Forward deployed engineer
+- id: p05
+  name: Omar Fischer
+  org: customer
+  role: Security lead
+- id: p06
+  name: Dev Okafor
+  org: customer
+  role: IT lead
+plan:
+  kickoff_date: '2026-07-04'
+  target_go_live: '2026-08-08'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-19
+    title: Complete and return the security questionnaire
+    owner: p04
+    due: '2026-07-13'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+  - id: T-20
+    title: Connect and test the Dynamics 365 sync
+    owner: p04
+    due: '2026-07-23'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-24
+    title: Finish SSO and SCIM configuration
+    owner: p06
+    due: '2026-07-19'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-35
+    title: Send sandbox access and the data dictionary
+    owner: p15
+    due: '2026-07-08'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-36
+    title: Schedule admin training for the Operations team
+    owner: p03
+    due: '2026-07-11'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 909
+  current_avg: 603
+  change_pct: -33.7
+  power_users_quiet: 2
+  health_score: 55
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-06-27'
+  days_to_renewal: 281
+  arr_usd: 230000
+  champion: p02
+  exec_sponsor: p01
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 33.7% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Lumen Route, a 100-person analytics team, to be integrated over the coming quarters
+  company: Lumen Route
+  headcount: 100
+  evidence:
+  - n2

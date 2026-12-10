@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "The cause is stated as a pricing dispute with the customer's finance team. The brief's own action R2 (citing e6) points to login issues, and nothing else in the brief mentions a pricing dispute. The cause looks invented or overstated.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-02",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-06-16 and the go-live target was 2026-07-02. As of 2026-08-13 it is still in progress, and the renewal open risks say SCIM is still failing. It is badly overdue, and this is not flagged anywhere in the plan.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-36",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is completed and returned on the customer side, so the owner should be the customer's security lead (p03). It is assigned to the vendor FDE (p01).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.019889200000000003,
+    "num_turns": 2,
+    "duration_ms": 7764,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1003
+  }
+}

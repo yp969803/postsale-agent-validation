@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 is not in the roster. The transcript (u9) and e4 show Leo Ito (p03) owns the Salesforce sync.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-28",
+      "category": "unsupported",
+      "explanation": "No source commits to a custom executive dashboard. u8 is about the Salesforce sync, so this task, its owner and its due date are invented.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "wrong_value",
+      "explanation": "n1 says Meridian acquired Brackenridge Labs, a 60-person analytics team. It does not say a Toronto office with 20 staff was opened. The headcount and the nature of the signal are wrong.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0121267,
+    "num_turns": 2,
+    "duration_ms": 7495,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1014
+  }
+}

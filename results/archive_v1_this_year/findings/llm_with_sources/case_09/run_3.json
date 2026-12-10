@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The project lead said on the kickoff call (u2) that go-live must be May 15, tied to the budget review. The brief gives May 22.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011147500000000001,
+    "num_turns": 2,
+    "duration_ms": 7263,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 916
+  }
+}

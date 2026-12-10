@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p03). The customer's security lead (p04) is the likelier owner, and p04 is not assigned to any task.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The claim that the 40 Singapore staff will be onboarded 'this year' looks stronger than a news item about a new office would support. It reads like an inferred timeline.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0125438,
+    "num_turns": 2,
+    "duration_ms": 8226,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1077
+  }
+}

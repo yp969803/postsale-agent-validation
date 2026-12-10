@@ -1,0 +1,166 @@
+# Sources for a synthetic account (fictional company, people and numbers)
+account:
+  name: Westgate Telecom
+  domain: westgate.example
+as_of: '2026-05-08'
+kickoff_date: '2026-02-20'
+conventions:
+  health_bands:
+    Healthy: 80-100
+    Stable: 65-79
+    Watch: 40-64
+    At risk: 0-39
+  quiet_power_user_days: 7
+  usage_window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both
+    rounded to a whole number
+roster:
+- id: p01
+  name: Kira Chen
+  org: customer
+  role: IT lead
+- id: p02
+  name: Quinn Jain
+  org: vendor
+  role: Forward deployed engineer
+- id: p03
+  name: Ana Larsen
+  org: customer
+  role: Security lead
+- id: p04
+  name: Maya Mensah
+  org: vendor
+  role: Customer success manager
+- id: p05
+  name: Leo Kowalski
+  org: customer
+  role: Project lead
+- id: p06
+  name: Omar Chen
+  org: customer
+  role: Executive sponsor
+transcript:
+- id: u1
+  speaker: p04
+  text: Thanks everyone. Today we agree the path to go-live and who owns each step.
+- id: u2
+  speaker: p05
+  text: We need to be live by March 27. That date is tied to our budget review.
+- id: u3
+  speaker: p05
+  text: IT still needs a named owner for SSO and SCIM before we can go live.
+- id: u4
+  speaker: p01
+  text: That's me. I'll own SSO and SCIM and have the configuration finished by March 8.
+- id: u5
+  speaker: p04
+  text: I'll send sandbox access and the data dictionary by February 23.
+- id: u6
+  speaker: p03
+  text: Our security review needs the completed questionnaire by February 28.
+- id: u7
+  speaker: p02
+  text: Understood. I'll complete the questionnaire and send it over by February 28.
+- id: u8
+  speaker: p05
+  text: We also need the Dynamics 365 sync working before launch.
+- id: u9
+  speaker: p02
+  text: I'll have it connected and tested by March 10.
+- id: u10
+  speaker: p05
+  text: Please schedule admin training for the Compliance team. Not on Mondays though, that's our all-hands
+    day.
+- id: u11
+  speaker: p04
+  text: I'll book it and send invites by February 25.
+- id: u12
+  speaker: p06
+  text: If this goes well we may look at the Finance team next year, but there is no commitment.
+- id: u13
+  speaker: p06
+  text: We'll decide on renewal once we have seen the first year's numbers.
+- id: u14
+  speaker: p05
+  text: 'One heads-up: Ana Larsen is leaving next quarter, so our security contact will change.'
+emails:
+- id: e1
+  date: '2026-02-23'
+  from: p04
+  to: p05
+  subject: Sandbox and data dictionary
+  text: Sandbox access and the data dictionary are in your inbox.
+- id: e2
+  date: '2026-02-25'
+  from: p04
+  to: p05
+  subject: Admin training
+  text: Admin training invites for the Compliance team are sent. The first session is on March 4.
+- id: e3
+  date: '2026-03-01'
+  from: p03
+  to: p02
+  subject: Security questionnaire
+  text: Thanks, the security questionnaire is received. We will only come back to you if legal has questions.
+- id: e4
+  date: '2026-03-10'
+  from: p02
+  to: p05
+  subject: Dynamics 365 sync
+  text: The Dynamics 365 sync is connected and passing its test run.
+- id: e5
+  date: '2026-04-18'
+  from: p01
+  to: p04
+  subject: SSO and SCIM update
+  text: SSO is live for all admins. SCIM provisioning is still failing our group-sync test, so I cannot
+    sign it off yet. I will confirm once it passes.
+- id: e6
+  date: '2026-04-25'
+  from: p05
+  to: p04
+  subject: 'Support ticket: login loop'
+  text: 'Forwarding our ticket: after the identity provider certificate rotation on April 21, users hit
+    a login loop. Support fixed it on April 23, but several admins stopped logging in after that.'
+news:
+- id: n1
+  date: '2026-04-29'
+  text: Eastfield Corp has acquired Pennant Data, a 110-person analytics firm, in an all-cash deal.
+- id: n2
+  date: '2026-05-02'
+  text: Westgate Telecom announced it has acquired Nimbus Ledger, a 80-person data engineering team. The
+    team will be integrated into Westgate Telecom over the coming quarters.
+contract:
+  id: contract
+  order_id: ORD-7413
+  arr_usd: 295000
+  start_date: '2026-02-13'
+  term_months: 12
+  renewal_date: '2027-02-13'
+  pricing: usage-based, billed monthly in arrears
+usage:
+  id: usage
+  metric: weekly active users
+  weekly_active_users:
+  - week_start: '2026-03-27'
+    active_users: 560
+  - week_start: '2026-04-03'
+    active_users: 720
+  - week_start: '2026-04-10'
+    active_users: 799
+  - week_start: '2026-04-17'
+    active_users: 806
+  - week_start: '2026-04-24'
+    active_users: 505
+  - week_start: '2026-05-01'
+    active_users: 496
+  power_users:
+  - name: Elena Dalton
+    last_login: '2026-05-06'
+  - name: Femi Rao
+    last_login: '2026-04-25'
+  - name: Quinn Abbott
+    last_login: '2026-05-05'
+  - name: Rosa Kowalski
+    last_login: '2026-04-24'
+  - name: Sam Okafor
+    last_login: '2026-05-08'

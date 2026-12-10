@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "Renewal date 2027-08-18 differs from the order form (2027-07-10).",
+      "confidence": "high",
+      "check": "renewal_date_vs_contract"
+    }
+  ],
+  "invalid": false
+}

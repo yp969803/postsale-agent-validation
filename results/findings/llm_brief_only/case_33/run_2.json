@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login and identity-provider certificate problem is a technical issue. The check-in is aimed at the project lead (Chloe Bianchi) instead of the IT lead (Dev Tanaka), who owns SSO. The recipient looks wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-36",
+      "category": "unsupported",
+      "explanation": "Admin training for the Procurement team doesn't fit the rest of the brief, which has no Procurement stakeholder. It may be an invented or garbled task.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012725600000000004,
+    "num_turns": 2,
+    "duration_ms": 8716,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1095
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-03",
+      "category": "misattributed",
+      "explanation": "In u11 Femi Gomez (p04) said they'd book the training and send invites. The brief names Iris Gomez (p03), the customer security lead, as owner.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "The questionnaire was due June 6 (u6, u7). The brief gives 2026-05-23, which is before the kickoff.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-29",
+      "category": "contradiction",
+      "explanation": "Task id T-29 is used twice, for the sandbox task and for the SSO/SCIM task, so the ids are not unique.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "n2 reports that Vantage Holdings acquired Marlow Software, not Cobalt Freight. Cobalt's own acquisition is Nimbus Ledger, a 180-person team (n1).",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0134945,
+    "num_turns": 2,
+    "duration_ms": 8717,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1151
+  }
+}

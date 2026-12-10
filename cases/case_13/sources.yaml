@@ -1,0 +1,167 @@
+# Sources for a synthetic account (fictional company, people and numbers)
+account:
+  name: Harborline Logistics
+  domain: harborline.example
+as_of: '2026-06-22'
+kickoff_date: '2026-04-13'
+conventions:
+  health_bands:
+    Healthy: 80-100
+    Stable: 65-79
+    Watch: 40-64
+    At risk: 0-39
+  quiet_power_user_days: 7
+  usage_window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both
+    rounded to a whole number
+roster:
+- id: p01
+  name: Rosa Silva
+  org: customer
+  role: Security lead
+- id: p02
+  name: Nikhil Jain
+  org: customer
+  role: Project lead
+- id: p03
+  name: Maya Abbott
+  org: vendor
+  role: Customer success manager
+- id: p04
+  name: Nikhil Kowalski
+  org: customer
+  role: IT lead
+- id: p05
+  name: Hugo Jain
+  org: vendor
+  role: Forward deployed engineer
+- id: p06
+  name: Ben Rao
+  org: customer
+  role: Executive sponsor
+transcript:
+- id: u1
+  speaker: p03
+  text: Thanks everyone. Today we agree the path to go-live and who owns each step.
+- id: u2
+  speaker: p02
+  text: We need to be live by May 11. That date is tied to our budget review.
+- id: u3
+  speaker: p02
+  text: IT still needs a named owner for SSO and SCIM before we can go live.
+- id: u4
+  speaker: p04
+  text: That's me. I'll own SSO and SCIM and have the configuration finished by April 26.
+- id: u5
+  speaker: p03
+  text: I'll send sandbox access and the data dictionary by April 17.
+- id: u6
+  speaker: p01
+  text: Our security review needs the completed questionnaire by April 21.
+- id: u7
+  speaker: p05
+  text: Understood. I'll complete the questionnaire and send it over by April 21.
+- id: u8
+  speaker: p02
+  text: We also need the Dynamics 365 sync working before launch.
+- id: u9
+  speaker: p05
+  text: I'll have it connected and tested by May 2.
+- id: u10
+  speaker: p02
+  text: Please schedule admin training for the Finance team. Not on Mondays though, that's our all-hands
+    day.
+- id: u11
+  speaker: p03
+  text: I'll book it and send invites by April 19.
+- id: u12
+  speaker: p06
+  text: If this goes well we may look at the Compliance team next year, but there is no commitment.
+- id: u13
+  speaker: p06
+  text: We'll decide on renewal once we have seen the first year's numbers.
+- id: u14
+  speaker: p02
+  text: 'One heads-up: Rosa Silva is leaving next quarter, so our security contact will change.'
+emails:
+- id: e1
+  date: '2026-04-17'
+  from: p03
+  to: p02
+  subject: Sandbox and data dictionary
+  text: Sandbox access and the data dictionary are in your inbox.
+- id: e2
+  date: '2026-04-19'
+  from: p03
+  to: p02
+  subject: Admin training
+  text: Admin training invites for the Finance team are sent. The first session is on April 29.
+- id: e3
+  date: '2026-04-22'
+  from: p01
+  to: p05
+  subject: Security questionnaire
+  text: Thanks, the security questionnaire is received. We will only come back to you if legal has questions.
+- id: e4
+  date: '2026-05-02'
+  from: p05
+  to: p02
+  subject: Dynamics 365 sync
+  text: The Dynamics 365 sync is connected and passing its test run.
+- id: e5
+  date: '2026-06-02'
+  from: p04
+  to: p03
+  subject: SSO and SCIM update
+  text: SSO is live for all admins. SCIM provisioning is still failing our group-sync test, so I cannot
+    sign it off yet. I will confirm once it passes.
+- id: e6
+  date: '2026-06-09'
+  from: p02
+  to: p03
+  subject: 'Support ticket: login loop'
+  text: 'Forwarding our ticket: after the identity provider certificate rotation on June 5, users hit
+    a login loop. Support fixed it on June 7, but several admins stopped logging in after that.'
+news:
+- id: n1
+  date: '2026-06-16'
+  text: Harborline Logistics announced it has acquired Nimbus Ledger, a 120-person data engineering team.
+    The team will be integrated into Harborline Logistics over the coming quarters.
+- id: n2
+  date: '2026-06-13'
+  text: Calloway Partners has acquired Stonebridge AI, a 90-person risk modelling firm, in an all-cash
+    deal.
+contract:
+  id: contract
+  order_id: ORD-9763
+  arr_usd: 180000
+  start_date: '2026-04-06'
+  term_months: 12
+  renewal_date: '2027-04-06'
+  pricing: usage-based, billed monthly in arrears
+usage:
+  id: usage
+  metric: weekly active users
+  weekly_active_users:
+  - week_start: '2026-05-11'
+    active_users: 609
+  - week_start: '2026-05-18'
+    active_users: 783
+  - week_start: '2026-05-25'
+    active_users: 851
+  - week_start: '2026-06-01'
+    active_users: 878
+  - week_start: '2026-06-08'
+    active_users: 596
+  - week_start: '2026-06-15'
+    active_users: 535
+  power_users:
+  - name: Ben Jain
+    last_login: '2026-06-12'
+  - name: Femi Abbott
+    last_login: '2026-06-20'
+  - name: Hugo Silva
+    last_login: '2026-06-20'
+  - name: Nikhil Hart
+    last_login: '2026-06-13'
+  - name: Tara Larsen
+    last_login: '2026-06-20'

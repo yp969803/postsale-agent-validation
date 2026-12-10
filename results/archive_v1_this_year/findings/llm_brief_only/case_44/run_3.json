@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The brief says the executive sponsor has confirmed they intend to renew. That is a strong claim resting on one kickoff line (u13), and the brief shows other risks (usage drop, failing SCIM). It may overstate a softer statement.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011936299999999999,
+    "num_turns": 2,
+    "duration_ms": 7864,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1017
+  }
+}

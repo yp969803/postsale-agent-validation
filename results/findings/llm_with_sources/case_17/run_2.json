@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Per the usage data and the stated window, the last two complete weeks are 330 and 329, which average 329.5 and round to 330. The prior weeks are 521 and 519, which average 520. The brief gives current_avg as 401 and change_pct as -22.9, but the change is -36.5%. The renewal open risk states -36.5%, so the brief contradicts itself.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011844499999999999,
+    "num_turns": 2,
+    "duration_ms": 7675,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 986
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "plan",
+      "category": "missing",
+      "explanation": "The Salesforce sync task is missing. p04 committed to connect and test it by July 18 (u8, u9), and e4 shows it was done. It is a launch prerequisite.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0116612,
+    "num_turns": 2,
+    "duration_ms": 7422,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 968
+  }
+}

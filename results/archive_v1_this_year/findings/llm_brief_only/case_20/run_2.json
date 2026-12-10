@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p03). The customer's security lead (p02) would be the expected owner or the one returning it.",
+      "confidence": "low"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The target go-live (2026-03-11) is well before the as-of date (2026-04-22). T-01 (SSO/SCIM) is still in progress and past its due date, and SCIM is still failing. The plan has no updated go-live date or status.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0117448,
+    "num_turns": 2,
+    "duration_ms": 7104,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 997
+  }
+}

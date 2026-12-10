@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 does not exist in the people list.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-28",
+      "category": "unsupported",
+      "explanation": "A custom executive dashboard for the sponsor looks invented. Its only evidence, u8, is the Salesforce sync line, and the task is not part of the launch plan.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-04",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by p03, a vendor forward deployed engineer. The customer security lead (p05) is the likelier owner.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011127,
+    "num_turns": 2,
+    "duration_ms": 8166,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 935
+  }
+}

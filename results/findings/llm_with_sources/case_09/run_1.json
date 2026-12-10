@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The customer's project lead said on the kickoff call (u2) that they must be live by May 15, tied to their budget review. The brief gives May 22.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0290452,
+    "num_turns": 2,
+    "duration_ms": 9288,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1063
+  }
+}

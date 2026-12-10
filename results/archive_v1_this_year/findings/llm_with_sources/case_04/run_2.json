@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "Two different tasks, the admin training task and the sandbox/data dictionary task, both use id T-30. The ids are not unique, so a reference to T-30 is ambiguous.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The brief says Nimbus Ledger will be integrated 'this year'. n1 says only 'over the coming quarters'. The acquisition is also presented as an expansion signal without evidence that it means more seats or business. The only expansion interest the customer stated is the possible Finance team next year (u12), which has no commitment, and the brief omits it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0157994,
+    "num_turns": 2,
+    "duration_ms": 10696,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1382
+  }
+}

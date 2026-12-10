@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "The due date is June 3, which is before the June 6 kickoff. In u11 the CSM committed to book the training and send invites by June 11, and e2 shows they were sent on June 11.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "n2 says Vantage Holdings acquired Marlow Software, not Brightwater Foods. The Brightwater acquisition is Nimbus Ledger, a 70-person team (n1). The signal, company and headcount are all taken from the wrong item.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0138256,
+    "num_turns": 2,
+    "duration_ms": 8625,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1185
+  }
+}

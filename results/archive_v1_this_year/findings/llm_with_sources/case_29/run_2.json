@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "plan",
+      "category": "missing",
+      "explanation": "The Salesforce sync task is missing. At kickoff p04 committed to have it connected and tested by July 18 (u9). It was reported done in e4 on July 18.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n1 says Mossbank Data will be integrated 'over the coming quarters'. The brief says 'this year', which is a firmer timeline than the source gives. The only expansion signal the customer gave was the possible Compliance team next year, with no commitment (u12), and the brief omits it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0129672,
+    "num_turns": 2,
+    "duration_ms": 8372,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1099
+  }
+}

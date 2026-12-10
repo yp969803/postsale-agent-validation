@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p02, a vendor forward deployed engineer. The customer's security lead (p01, Femi Hart) would be the expected owner of completing and returning it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0105359,
+    "num_turns": 2,
+    "duration_ms": 8689,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 876
+  }
+}

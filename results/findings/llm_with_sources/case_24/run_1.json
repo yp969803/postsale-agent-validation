@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "The task is marked done, but the 8 July email (e5) says SSO is live and SCIM provisioning is still failing its group-sync test and is not signed off. The brief's own open risks also say SCIM is failing, so the SSO and SCIM task is not complete.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0304612,
+    "num_turns": 2,
+    "duration_ms": 9306,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1203
+  }
+}

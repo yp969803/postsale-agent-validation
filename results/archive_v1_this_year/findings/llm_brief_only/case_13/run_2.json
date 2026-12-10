@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-10",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p05). A customer security questionnaire would normally be completed by the customer's security lead (Rosa Silva, p01).",
+      "confidence": "medium"
+    },
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The cause says 'several admins stopped logging in', but the only user-level metric is power_users_quiet = 2. The cause is stated more strongly than the metrics show.",
+      "confidence": "low"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The target go-live (2026-05-11) was six weeks before the as_of date, yet T-29 (SSO/SCIM) is still in progress and overdue. The plan shows no go-live status or slip, so it is stale or inconsistent.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0130969,
+    "num_turns": 2,
+    "duration_ms": 8456,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1133
+  }
+}

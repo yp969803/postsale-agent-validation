@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-10",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by Ana Hart, a vendor forward deployed engineer. The customer's security lead, Rosa Silva (p05), is the likely owner, and p05 isn't assigned to any task.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-34",
+      "category": "wrong_value",
+      "explanation": "The due date 2026-05-24 is a Sunday. The kickoff date of 2026-05-17 is also a Sunday. These dates look off.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0197352,
+    "num_turns": 2,
+    "duration_ms": 6803,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 988
+  }
+}

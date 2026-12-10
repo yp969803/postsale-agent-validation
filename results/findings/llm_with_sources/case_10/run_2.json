@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The order form gives a renewal date of 2027-07-10 (start 2026-07-10, 12-month term). The brief says 2027-08-18, and its days_to_renewal of 334 is also wrong. It should be about 295 days from 2026-09-18.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011003700000000002,
+    "num_turns": 2,
+    "duration_ms": 7305,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 902
+  }
+}

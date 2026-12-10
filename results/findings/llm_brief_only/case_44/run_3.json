@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-27",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p03, the vendor forward deployed engineer. The customer's security lead (p04, Tara Abbott) would be the expected owner.",
+      "confidence": "medium"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The brief says the executive sponsor has confirmed intent to renew, which is a strong claim resting on a single call line. This looks overstated given the usage drop and the open SCIM issue.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0118813,
+    "num_turns": 2,
+    "duration_ms": 7374,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1011
+  }
+}

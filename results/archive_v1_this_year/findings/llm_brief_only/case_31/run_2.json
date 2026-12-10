@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-26",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p03, a vendor forward deployed engineer. A security questionnaire would normally be completed by the customer's security lead (p01) or by a vendor security contact, so the owner looks wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-17",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-08-11 and is still 'in_progress' at 2026-10-01, which is about seven weeks overdue. The brief doesn't flag this, and go-live was targeted for 2026-08-20.",
+      "confidence": "low"
+    },
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The cause says 'several admins stopped logging in', but the metrics show only 2 quiet power users. The cause statement is stronger than the figures support.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012534400000000001,
+    "num_turns": 2,
+    "duration_ms": 9278,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1077
+  }
+}

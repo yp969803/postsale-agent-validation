@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "281 days to renewal, but 2027-02-23 is 295 days after 2026-05-04.",
+      "confidence": "high",
+      "check": "days_to_renewal_arith"
+    }
+  ],
+  "invalid": false
+}

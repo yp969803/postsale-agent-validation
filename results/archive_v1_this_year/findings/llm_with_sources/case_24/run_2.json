@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "T-23 is marked done, but e5 (July 8) says SCIM provisioning still fails its group-sync test and the IT lead cannot sign it off. Only SSO is live. The renewal open risk in the brief says the same thing, so the brief contradicts itself.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n2 says Dovetail will be integrated 'over the coming quarters', not 'this year'. The brief states a firmer timeline than the source. The acquisition is also the customer's own, and the only expansion statement from the customer (u12, Sales Operations next year) is explicitly non-committal.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013629800000000001,
+    "num_turns": 2,
+    "duration_ms": 8948,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1165
+  }
+}

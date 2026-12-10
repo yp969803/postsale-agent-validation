@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-37",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u60 looks nonexistent; the other kickoff line ids are in the u1-u14 range.",
+      "confidence": "medium"
+    },
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "A health score of 45 after a 32.9% drop in weekly active users and quiet power users is labelled 'Stable'. The band doesn't fit the score or the alert.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-37",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by the vendor's forward deployed engineer. The customer's Security lead (Dev Ito, p02) is the more likely owner.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news item only supports the new Singapore office. The claim that its 45 staff are 'to be onboarded this year' looks like an overstatement.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0216952,
+    "num_turns": 2,
+    "duration_ms": 8988,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1182
+  }
+}

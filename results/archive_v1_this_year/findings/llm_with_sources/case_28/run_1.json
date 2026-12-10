@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The Kestrel Analytics acquisition is news, not a customer statement of expansion intent. The only expansion signal from the customer is u12: possibly the Sales Operations team next year, with no commitment. The brief omits that and presents the acquisition as an expansion signal. 'To be integrated this year' also goes beyond the source's 'over the coming quarters'.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0297312,
+    "num_turns": 2,
+    "duration_ms": 10572,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1134
+  }
+}

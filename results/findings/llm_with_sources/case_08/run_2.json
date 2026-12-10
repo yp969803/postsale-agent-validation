@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "dangling_reference",
+      "explanation": "The task cites evidence id u89, which does not exist in the kickoff transcript (it only runs u1 to u14).",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0112452,
+    "num_turns": 2,
+    "duration_ms": 8508,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 926
+  }
+}

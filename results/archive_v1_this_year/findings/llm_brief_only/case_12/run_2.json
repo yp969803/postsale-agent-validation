@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-10",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is assigned to the vendor forward deployed engineer (p04). The customer's security lead (p05, Rosa Silva) is not assigned to any task, so the owner looks wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-36",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-06-02 and the go-live was 2026-06-14, but as of 2026-07-26 it is still 'in_progress'. It is well overdue and was not flagged. The open SCIM group-sync failure shows the work is unfinished, so the plan's go-live date also looks stale.",
+      "confidence": "medium"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The kickoff date (2026-05-17) and target go-live (2026-06-14) are both Sundays, and T-34 is due on Sunday 2026-05-24. These look like wrong dates for a business plan.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0138565,
+    "num_turns": 2,
+    "duration_ms": 10403,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1209
+  }
+}

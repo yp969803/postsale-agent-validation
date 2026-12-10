@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Prior avg 628 and current avg 402 give a change of about -36.0%, not -21.6%. The renewal open risk says 36.0%, so the brief also contradicts itself.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-06",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u70 does not exist in the transcript. The questionnaire commitment is u7.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "n1 says Vantage Holdings acquired Marlow Software, not Quartz Mobility. The Quartz acquisition in the sources is Nimbus Ledger (170 people, n2). The expansion signal is built on the wrong company's deal.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0300432,
+    "num_turns": 2,
+    "duration_ms": 8715,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1160
+  }
+}

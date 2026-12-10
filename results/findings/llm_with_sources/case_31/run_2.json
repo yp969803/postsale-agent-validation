@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "missing",
+      "explanation": "The brief leaves out the kickoff heads-up (u14) that security lead Chloe Bianchi is leaving next quarter, so the security contact will change. This is a stakeholder and continuity risk and should be an open risk.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012264700000000002,
+    "num_turns": 2,
+    "duration_ms": 8140,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1028
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-25",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p02), although the customer has a security lead (Tara Larsen, p05) who would normally complete it. The owner looks wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010072000000000001,
+    "num_turns": 2,
+    "duration_ms": 6389,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 830
+  }
+}

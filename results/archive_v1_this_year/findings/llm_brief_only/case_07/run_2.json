@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-35",
+      "category": "dangling_reference",
+      "explanation": "Owner p15 is not in the people list.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p04). The customer security lead (p05) would be the expected owner, and p05 owns no task.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0109841,
+    "num_turns": 2,
+    "duration_ms": 7943,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 921
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "The current average is wrong. The last two complete weeks (starting 08-03 and 08-10) are 229 and 215, which average 222, not 296. The change is therefore about -30.2%, not -6.9%. The brief's own renewal risk already says 30.2%, so the brief contradicts itself.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-02",
+      "category": "wrong_value",
+      "explanation": "The due date is wrong. In u9 Tara Fischer committed to having the Dynamics 365 sync connected and tested by June 26, not July 4.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-05",
+      "category": "unsupported",
+      "explanation": "No source mentions a data-quality audit of the customer's warehouse. The task, its owner and its due date are invented, and u10 is about admin training.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0309952,
+    "num_turns": 2,
+    "duration_ms": 9365,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1228
+  }
+}

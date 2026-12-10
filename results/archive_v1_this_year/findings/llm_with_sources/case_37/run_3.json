@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Prior average is (714+724)/2=719 and current is (469+461)/2=465, so the change is -34.2%, not -35.3%.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The order form gives ARR of 130000 USD, not 156000.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The open risk repeats the wrong WAU decline of 35.3%. The correct figure is 34.2%.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news says the team will be integrated 'over the coming quarters'. The brief says 'this year', which is not stated.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0132182,
+    "num_turns": 2,
+    "duration_ms": 8060,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1123
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "The due date is wrong. In u11 the vendor committed to book the training and send invites by May 13, and e2 shows the invites went out on May 13. May 21 is not supported. The first session was on May 20.",
+      "confidence": "high"
+    },
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The cited evidence u10 is only the customer's request to schedule Finance admin training. It says nothing about an adoption workshop. The sources do not support this action as a response to the usage drop.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news item says Kestrel will be integrated 'over the coming quarters', not 'this year'. The acquisition is also not a customer-stated expansion commitment. The only expansion statement from the customer, in u12, is the possible Procurement team next year with no commitment, and the brief omits it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013678199999999998,
+    "num_turns": 2,
+    "duration_ms": 9039,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1169
+  }
+}

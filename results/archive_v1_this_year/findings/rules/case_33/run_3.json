@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "The cited news does not mention Brightwater Foods.",
+      "confidence": "medium",
+      "check": "h_expansion_names_account"
+    }
+  ],
+  "invalid": false
+}

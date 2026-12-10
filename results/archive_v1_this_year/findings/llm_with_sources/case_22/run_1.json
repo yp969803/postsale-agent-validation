@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news says Mossbank Data will be integrated 'over the coming quarters'. It does not say 'this year'. The brief states a timeline the source does not give. The brief also leaves out the only expansion signal the customer stated: the executive sponsor's possible Compliance team interest next year, with no commitment.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.029015199999999998,
+    "num_turns": 2,
+    "duration_ms": 8606,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1070
+  }
+}

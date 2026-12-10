@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "The task is marked done, but e5 (July 27) says SCIM provisioning is still failing its group-sync test and Ana can't sign it off. Only SSO is live. The brief's own open risk also says SCIM is still failing.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The brief says the executive sponsor confirmed they intend to renew. In u13 Elena Hart only says they will decide on renewal after seeing the first year's numbers, so no intent is confirmed.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0296792,
+    "num_turns": 2,
+    "duration_ms": 8546,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1134
+  }
+}

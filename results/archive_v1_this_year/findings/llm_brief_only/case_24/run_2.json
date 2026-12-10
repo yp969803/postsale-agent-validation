@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "contradiction",
+      "explanation": "T-23 (SSO and SCIM configuration) is marked done, but the renewal open risks say SCIM provisioning is still failing its group-sync test (citing e5, the same email as T-23's evidence).",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The signal says the acquisition will be integrated 'this year' and cites only a single news item. Integration timing and the 140-person headcount look stronger than a news item would support, and the brief gives no link to buying more seats.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009916399999999999,
+    "num_turns": 2,
+    "duration_ms": 6922,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 815
+  }
+}

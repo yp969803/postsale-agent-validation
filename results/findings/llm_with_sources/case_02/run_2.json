@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "The current average is wrong. The last two complete weeks (03-30: 257, 04-06: 248) average about 252-253, not 174. The prior average of 407 is correct. The change should be about -38.1%, not -57.2%.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "days_to_renewal is 313, but from 2026-04-13 to the 2027-01-19 renewal date is 281 days.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013136300000000002,
+    "num_turns": 2,
+    "duration_ms": 9253,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1115
+  }
+}

@@ -1,0 +1,132 @@
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Harborline Logistics
+  domain: harborline.example
+as_of: '2026-07-21'
+people:
+- id: p01
+  name: Grace Rao
+  org: vendor
+  role: Forward deployed engineer
+- id: p02
+  name: Tara Mensah
+  org: customer
+  role: IT lead
+- id: p03
+  name: Elena Tanaka
+  org: vendor
+  role: Customer success manager
+- id: p04
+  name: Quinn Okafor
+  org: customer
+  role: Project lead
+- id: p05
+  name: Grace Mensah
+  org: customer
+  role: Executive sponsor
+- id: p06
+  name: Chloe Kowalski
+  org: customer
+  role: Security lead
+plan:
+  kickoff_date: '2026-05-12'
+  target_go_live: '2026-06-09'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-04
+    title: Connect and test the HubSpot sync
+    owner: p01
+    due: '2026-05-29'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-15
+    title: Send sandbox access and the data dictionary
+    owner: p03
+    due: '2026-05-15'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-17
+    title: Schedule admin training for the Compliance team
+    owner: p03
+    due: '2026-05-18'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-26
+    title: Finish SSO and SCIM configuration
+    owner: p02
+    due: '2026-05-25'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-28
+    title: Complete and return the security questionnaire
+    owner: p01
+    due: '2026-05-23'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 618
+  current_avg: 403
+  change_pct: -34.8
+  power_users_quiet: 2
+  health_score: 57
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-05-05'
+  days_to_renewal: 288
+  arr_usd: 110000
+  champion: p04
+  exec_sponsor: p05
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 34.8% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Nimbus Ledger, a 190-person risk modelling team, to be integrated over the coming quarters
+  company: Nimbus Ledger
+  headcount: 190
+  evidence:
+  - n1

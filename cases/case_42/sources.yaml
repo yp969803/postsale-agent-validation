@@ -1,0 +1,167 @@
+# Sources for a synthetic account (fictional company, people and numbers)
+account:
+  name: Oakline Payments
+  domain: oakline.example
+as_of: '2026-09-06'
+kickoff_date: '2026-07-05'
+conventions:
+  health_bands:
+    Healthy: 80-100
+    Stable: 65-79
+    Watch: 40-64
+    At risk: 0-39
+  quiet_power_user_days: 7
+  usage_window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both
+    rounded to a whole number
+roster:
+- id: p01
+  name: Priya Rao
+  org: customer
+  role: Project lead
+- id: p02
+  name: Rosa Patel
+  org: customer
+  role: IT lead
+- id: p03
+  name: Tara Kowalski
+  org: vendor
+  role: Forward deployed engineer
+- id: p04
+  name: Chloe Eriksen
+  org: customer
+  role: Security lead
+- id: p05
+  name: Nikhil Mensah
+  org: customer
+  role: Executive sponsor
+- id: p06
+  name: Kira Ito
+  org: vendor
+  role: Customer success manager
+transcript:
+- id: u1
+  speaker: p06
+  text: Thanks everyone. Today we agree the path to go-live and who owns each step.
+- id: u2
+  speaker: p01
+  text: We need to be live by July 26. That date is tied to our budget review.
+- id: u3
+  speaker: p01
+  text: IT still needs a named owner for SSO and SCIM before we can go live.
+- id: u4
+  speaker: p02
+  text: That's me. I'll own SSO and SCIM and have the configuration finished by July 19.
+- id: u5
+  speaker: p06
+  text: I'll send sandbox access and the data dictionary by July 8.
+- id: u6
+  speaker: p04
+  text: Our security review needs the completed questionnaire by July 14.
+- id: u7
+  speaker: p03
+  text: Understood. I'll complete the questionnaire and send it over by July 14.
+- id: u8
+  speaker: p01
+  text: We also need the Salesforce sync working before launch.
+- id: u9
+  speaker: p03
+  text: I'll have it connected and tested by July 24.
+- id: u10
+  speaker: p01
+  text: Please schedule admin training for the Sales Operations team. Not on Mondays though, that's our
+    all-hands day.
+- id: u11
+  speaker: p06
+  text: I'll book it and send invites by July 12.
+- id: u12
+  speaker: p05
+  text: If this goes well we may look at the Operations team next year, but there is no commitment.
+- id: u13
+  speaker: p05
+  text: We'll decide on renewal once we have seen the first year's numbers.
+- id: u14
+  speaker: p01
+  text: 'One heads-up: Chloe Eriksen is leaving next quarter, so our security contact will change.'
+emails:
+- id: e1
+  date: '2026-07-08'
+  from: p06
+  to: p01
+  subject: Sandbox and data dictionary
+  text: Sandbox access and the data dictionary are in your inbox.
+- id: e2
+  date: '2026-07-12'
+  from: p06
+  to: p01
+  subject: Admin training
+  text: Admin training invites for the Sales Operations team are sent. The first session is on July 22.
+- id: e3
+  date: '2026-07-15'
+  from: p04
+  to: p03
+  subject: Security questionnaire
+  text: Thanks, the security questionnaire is received. We will only come back to you if legal has questions.
+- id: e4
+  date: '2026-07-24'
+  from: p03
+  to: p01
+  subject: Salesforce sync
+  text: The Salesforce sync is connected and passing its test run.
+- id: e5
+  date: '2026-08-17'
+  from: p02
+  to: p06
+  subject: SSO and SCIM update
+  text: SSO is live for all admins. SCIM provisioning is still failing our group-sync test, so I cannot
+    sign it off yet. I will confirm once it passes.
+- id: e6
+  date: '2026-08-24'
+  from: p01
+  to: p06
+  subject: 'Support ticket: login loop'
+  text: 'Forwarding our ticket: after the identity provider certificate rotation on August 20, users hit
+    a login loop. Support fixed it on August 22, but several admins stopped logging in after that.'
+news:
+- id: n1
+  date: '2026-08-28'
+  text: Vantage Holdings has acquired Marlow Software, a 90-person risk modelling firm, in an all-cash
+    deal.
+- id: n2
+  date: '2026-08-31'
+  text: Oakline Payments announced it has acquired Nimbus Ledger, a 110-person analytics team. The team
+    will be integrated into Oakline Payments over the coming quarters.
+contract:
+  id: contract
+  order_id: ORD-2627
+  arr_usd: 315000
+  start_date: '2026-06-28'
+  term_months: 12
+  renewal_date: '2027-06-28'
+  pricing: usage-based, billed monthly in arrears
+usage:
+  id: usage
+  metric: weekly active users
+  weekly_active_users:
+  - week_start: '2026-07-26'
+    active_users: 371
+  - week_start: '2026-08-02'
+    active_users: 477
+  - week_start: '2026-08-09'
+    active_users: 544
+  - week_start: '2026-08-16'
+    active_users: 546
+  - week_start: '2026-08-23'
+    active_users: 372
+  - week_start: '2026-08-30'
+    active_users: 349
+  power_users:
+  - name: Elena Chen
+    last_login: '2026-08-27'
+  - name: Grace Okafor
+    last_login: '2026-09-04'
+  - name: Kira Larsen
+    last_login: '2026-09-06'
+  - name: Maya Mensah
+    last_login: '2026-09-06'
+  - name: Tara Quintero
+    last_login: '2026-08-27'

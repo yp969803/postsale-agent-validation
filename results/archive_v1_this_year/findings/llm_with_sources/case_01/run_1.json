@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news (n1) says Brackenridge Labs will be integrated 'over the coming quarters'. The brief says 'this year', which is a tighter timeline than the source gives. The article also gives no evidence that the acquisition means more seats or spend for the vendor.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0300792,
+    "num_turns": 2,
+    "duration_ms": 9167,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1168
+  }
+}

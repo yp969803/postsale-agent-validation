@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "News item n1 says Oakline acquired Tallow and Finch, a 180-person platform engineering team. It says nothing about a Singapore office or 40 staff. The signal, headcount and onboarding claim are invented or misreported.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "missing",
+      "explanation": "The only expansion signal from the customer is the executive sponsor's remark (u12) that they may look at the Sales Operations team next year, with no commitment. The brief omits it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0119527,
+    "num_turns": 2,
+    "duration_ms": 7284,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 997
+  }
+}

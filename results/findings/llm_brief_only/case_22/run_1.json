@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-01",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p04, the vendor's forward deployed engineer. The customer's security lead (p03, Maya Ito) would normally complete and return it.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0187752,
+    "num_turns": 2,
+    "duration_ms": 6816,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 890
+  }
+}

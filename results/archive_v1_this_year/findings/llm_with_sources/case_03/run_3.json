@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-37",
+      "category": "unsupported",
+      "explanation": "No one agreed to a data-quality audit of the customer's warehouse in the kickoff call or emails. The only evidence cited, u2, is the April 7 go-live statement. The task, its owner, its due date and its status are all invented.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0144516,
+    "num_turns": 2,
+    "duration_ms": 9931,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1246
+  }
+}

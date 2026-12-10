@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Health band is 'Stable' at a score of 57, even though weekly active users fell 38.5% and two power users have gone quiet. The band looks inconsistent with the risk described.",
+      "confidence": "low"
+    },
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The stated cause is a login loop after the certificate rotation. An adoption workshop for admins does not address that, and the action's evidence (u10, usage) does not mention the login problem.",
+      "confidence": "low"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "Kickoff (2026-05-30) and target go-live (2026-06-20) both fall on Saturdays, which is unusual for business dates and suggests a wrong date.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012757600000000001,
+    "num_turns": 2,
+    "duration_ms": 8231,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1099
+  }
+}

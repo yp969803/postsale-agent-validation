@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-38",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p05). The customer's security lead (p01) is the likelier owner, and p01 is not assigned any task.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The claim that Brackenridge Labs will be 'integrated this year' rests on a single news item, and only about two months of the year remain. The timing looks stronger than a news item would support.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.021535199999999997,
+    "num_turns": 2,
+    "duration_ms": 9479,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1168
+  }
+}

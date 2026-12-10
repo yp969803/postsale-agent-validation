@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-06",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by the vendor forward deployed engineer (p01). The customer's Security lead (p06) would be the expected owner.",
+      "confidence": "low"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The champion and the executive sponsor are both p04. The champion is normally a separate person, such as the project lead (p03), so one of the two fields may be wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0195312,
+    "num_turns": 2,
+    "duration_ms": 9529,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 962
+  }
+}

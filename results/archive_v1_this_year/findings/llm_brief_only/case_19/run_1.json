@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "The due date of 2026-06-03 is before the 2026-06-06 kickoff, so a task taken from the kickoff call can't be due before it. The date is probably wrong.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-08",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-06-21 and is still in progress at 2026-08-22, so it is two months overdue. The go-live target of 2026-07-11 has also passed, and the plan gives no updated date or flag for this.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0202832,
+    "num_turns": 2,
+    "duration_ms": 8894,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1044
+  }
+}

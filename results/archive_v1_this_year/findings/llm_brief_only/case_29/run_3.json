@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-15",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by Jonas Tanaka, a vendor forward deployed engineer. The customer's security lead, Sam Patel (p03), would normally complete and return it. Sam Patel is not assigned to any task.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-11",
+      "category": "wrong_value",
+      "explanation": "The task was due on 2026-07-12 and the go-live date was 2026-07-19, but as of 2026-08-30 it is still 'in_progress'. The brief gives no overdue flag and no updated go-live status, so the plan dates look stale.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.015423800000000001,
+    "num_turns": 2,
+    "duration_ms": 10206,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1366
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "The health score of 57 falls in the Watch band (40-64) under the stated conventions. The brief labels it Stable, which is 65-79.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news item says Lumen Route will be integrated 'over the coming quarters'. The brief says 'this year', which is a stronger timeline than the source gives. The Support team possibility the sponsor mentioned (no commitment) is also not captured.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0132579,
+    "num_turns": 2,
+    "duration_ms": 9097,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1127
+  }
+}

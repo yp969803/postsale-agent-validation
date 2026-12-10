@@ -1,28 +1,32 @@
 {
   "findings": [
     {
-      "object": "asg_hardware",
-      "category": "conflict",
-      "explanation": "Assignment rules ['asg_hardware', 'asg_software'] on 'incident' share order 20; first match is ambiguous.",
-      "confidence": "high"
-    },
-    {
-      "object": "asg_software",
-      "category": "conflict",
-      "explanation": "Assignment rules ['asg_hardware', 'asg_software'] on 'incident' share order 20; first match is ambiguous.",
-      "confidence": "high"
-    },
-    {
-      "object": "acl_proc_bank_read",
+      "object": "T-13",
       "category": "dangling_reference",
-      "explanation": "Role 'finance_approvers' is not defined.",
-      "confidence": "high"
+      "explanation": "Owner 'p18' is not a person in the roster.",
+      "confidence": "high",
+      "check": "dangling_owner"
     },
     {
-      "object": "apr_new_vendor",
-      "category": "missing",
-      "explanation": "Approval rule is active, not auto-approve, and lists no approvers.",
-      "confidence": "high"
+      "object": "T-13",
+      "category": "misattributed",
+      "explanation": "The owner is not a speaker or email party in the evidence the task cites.",
+      "confidence": "medium",
+      "check": "h_owner_in_evidence"
+    },
+    {
+      "object": "T-28",
+      "category": "unsupported",
+      "explanation": "No word of the task title appears in the evidence it cites.",
+      "confidence": "medium",
+      "check": "h_task_words"
+    },
+    {
+      "object": "T-28",
+      "category": "misattributed",
+      "explanation": "The owner is not a speaker or email party in the evidence the task cites.",
+      "confidence": "medium",
+      "check": "h_owner_in_evidence"
     }
   ],
   "invalid": false

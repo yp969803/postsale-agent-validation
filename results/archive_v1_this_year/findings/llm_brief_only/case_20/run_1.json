@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p03), although the customer has a named security lead (p02, Ana Okafor) who would normally complete and return it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0199872,
+    "num_turns": 2,
+    "duration_ms": 7356,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1012
+  }
+}

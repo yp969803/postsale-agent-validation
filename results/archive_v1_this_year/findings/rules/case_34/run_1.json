@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "dangling_reference",
+      "explanation": "Evidence 'u79' does not exist in the sources.",
+      "confidence": "high",
+      "check": "dangling_evidence"
+    }
+  ],
+  "invalid": false
+}

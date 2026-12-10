@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by p05, a vendor forward deployed engineer. It would normally belong to the customer's security lead (Iris Larsen, p01).",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-12",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u89 is far outside the range of kickoff call lines cited elsewhere (u2\u2013u14). It looks like a non-existent reference.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0110607,
+    "num_turns": 2,
+    "duration_ms": 7067,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 929
+  }
+}

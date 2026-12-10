@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The brief says Nimbus Ledger is 'to be integrated this year'. The news says it will be integrated 'over the coming quarters', so no timing within this year is stated. The acquisition also only shows Harborline growing, not a buying signal.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "missing",
+      "explanation": "The customer's actual expansion remark is missing. The executive sponsor said they may look at the Finance team next year, with no commitment (u12). The brief should carry it with that caveat.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "Two different tasks share the id T-30 (admin training and sandbox access), so the task ids are not unique.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0323952,
+    "num_turns": 2,
+    "duration_ms": 11509,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1402
+  }
+}

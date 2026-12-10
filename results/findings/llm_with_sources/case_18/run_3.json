@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Health score 45 falls in the Watch band (40-64) under the stated conventions, not Stable (65-79).",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "ARR is stated as 259000, but the order form says 305000.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "wrong_value",
+      "explanation": "n2 says Westgate acquired Kestrel Analytics, a 150-person team to be integrated. It does not mention a Singapore office or 45 staff. The signal and headcount do not match the source.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-37",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u60 does not exist in the transcript.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012716000000000002,
+    "num_turns": 2,
+    "duration_ms": 7871,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1073
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "plan",
+      "category": "missing",
+      "explanation": "The kickoff commitment from p04 to connect and test the Salesforce sync by July 18 (u8, u9) has no task. e4 shows it was done on July 18.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.032636700000000005,
+    "num_turns": 2,
+    "duration_ms": 12756,
+    "stop_reason": "tool_use",
+    "input_tokens": 4,
+    "output_tokens": 1395
+  }
+}

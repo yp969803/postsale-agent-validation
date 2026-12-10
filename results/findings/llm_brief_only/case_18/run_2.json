@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "The health score is 45 with a 33% drop in weekly active users and quiet power users, yet the band is labelled 'Stable'. That doesn't match a low score or the risk described.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-37",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u60 is far outside the range of the other kickoff-call line ids (u2 to u14), so it looks like a nonexistent or mistyped reference.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-37",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is assigned to the vendor's forward deployed engineer. The customer's Security lead (Dev Ito, p02) is the more likely owner, and no task references p02.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0133779,
+    "num_turns": 2,
+    "duration_ms": 8553,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1161
+  }
+}

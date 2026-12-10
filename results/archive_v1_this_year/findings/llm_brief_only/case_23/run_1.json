@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "A health score of 57 with a 38.5% drop in weekly active users and quiet power users is labelled 'Stable'. The band looks inconsistent with the score and the usage decline, and should probably be 'At risk' or similar.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-09",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p06). The customer's security lead (p04) would normally own it, and p04 is not assigned any task.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login loop after the identity provider certificate rotation is an IT and SSO matter, so the check-in would more naturally be with the IT lead (p02) than the project lead.",
+      "confidence": "low"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The kickoff date (2026-05-30) and the target go-live (2026-06-20) both fall on Saturdays. This is unusual for business dates and suggests one of them is wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0219472,
+    "num_turns": 2,
+    "duration_ms": 9794,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1210
+  }
+}

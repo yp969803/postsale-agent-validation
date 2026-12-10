@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u79 does not exist in the kickoff transcript. The owner and due date come from u4.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The brief says the executive sponsor confirmed an intent to renew. In u13 the sponsor only said they will decide on renewal after seeing the first year's numbers. That is not a confirmation.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-32",
+      "category": "wrong_value",
+      "explanation": "The task is marked done, but the only confirmation (e3) is dated Feb 3, after the Feb 2 due date. The questionnaire was received late, and the brief does not show that.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013696100000000001,
+    "num_turns": 2,
+    "duration_ms": 8867,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1171
+  }
+}

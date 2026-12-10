@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "The last two complete weeks (starting 07-12 and 07-19) average (330+329)/2, which rounds to about 330, not 401. The prior two weeks average (521+519)/2 = 520. The change is therefore about -36.5%, not -22.9%.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news item says the Tallow and Finch team will be integrated over the coming quarters. The brief says it will be integrated 'this year', which is a firmer timeline than the source gives.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0322172,
+    "num_turns": 2,
+    "duration_ms": 10377,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1385
+  }
+}

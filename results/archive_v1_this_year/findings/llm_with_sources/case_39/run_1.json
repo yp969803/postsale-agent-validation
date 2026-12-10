@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "Dev committed to book the Finance admin training and send invites by May 13 (u11). The brief gives a due date of May 21. May 20 is the first session date in e2, not the due date.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n2 says Kestrel will be integrated 'over the coming quarters'. The brief says 'this year', which the source does not state. Kestrel is also Tidewell's own acquisition, so it is only a weak expansion signal. The brief omits the Procurement team comment in u12, which came with no commitment.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0300592,
+    "num_turns": 2,
+    "duration_ms": 8646,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1166
+  }
+}

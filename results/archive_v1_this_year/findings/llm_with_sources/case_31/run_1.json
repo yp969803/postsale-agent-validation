@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "missing",
+      "explanation": "The kickoff call (u14) says security lead Chloe Bianchi is leaving next quarter, so the security contact will change. The brief leaves this out of the open risks.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The brief says Mossbank is to be integrated 'this year'. The news says 'over the coming quarters'. The acquisition is also not evidence of expansion for the vendor. The customer's own signal (u12) is a possible Procurement team next year, with no commitment, and the brief doesn't mention it.",
+      "confidence": "medium"
+    },
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The cited evidence u10 is only a request to schedule Support admin training, and it says not to hold it on Mondays. It doesn't support an adoption workshop for the admin users.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030375199999999998,
+    "num_turns": 2,
+    "duration_ms": 8600,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1200
+  }
+}

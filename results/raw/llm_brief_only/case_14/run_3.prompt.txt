@@ -1,0 +1,143 @@
+Below is an account status brief, as YAML, written by an AI agent for a customer success team after a B2B software sale. It has a launch plan taken from a kickoff call, a usage-risk alert, a renewal summary and an expansion signal. Tasks and claims cite evidence ids (u = kickoff call line, e = email, n = news item); you cannot see that evidence.
+
+Review the brief for mistakes of any kind: values that are inconsistent with each other, impossible dates or numbers, people in the wrong role, claims that look invented or overstated, and anything else that looks wrong. Report only what you can tell from the brief itself.
+
+Categories:
+- missing: something that should be in the brief is absent
+- wrong_value: a date, number, status or other value is incorrect
+- unsupported: a claim, task or signal that is invented, or stronger than what the evidence says
+- dangling_reference: refers to a person or evidence id that does not exist
+- contradiction: the brief contradicts itself, a stated convention, or something the customer said
+- misattributed: assigned to the wrong person, company or source
+
+The objects you can name are: "plan" (kickoff date, go-live date), each task id (for example T-07), "risk" (the usage metrics, health score and cause), each recommended action id (R1, R2), "renewal" (renewal date, ARR, people, intent and open risks) and "expansion". If the problem is that something is missing, name the closest object: "plan" for a missing task, "renewal" for a missing open risk.
+
+For each problem give: the id of the affected object, one category, a short explanation, and your confidence (low, medium or high).
+The brief may or may not contain problems. Report only problems you believe are real; do not list anything you conclude is fine. If you find none, return an empty list.
+
+=== BRIEF ===
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Summit Row Hotels
+  domain: summitrow.example
+as_of: '2026-04-04'
+people:
+- id: p01
+  name: Quinn Bianchi
+  org: customer
+  role: Executive sponsor
+- id: p02
+  name: Omar Silva
+  org: vendor
+  role: Forward deployed engineer
+- id: p03
+  name: Ana Kowalski
+  org: customer
+  role: Project lead
+- id: p04
+  name: Jonas Fischer
+  org: customer
+  role: Security lead
+- id: p05
+  name: Priya Jain
+  org: vendor
+  role: Customer success manager
+- id: p06
+  name: Elena Rao
+  org: customer
+  role: IT lead
+plan:
+  kickoff_date: '2026-01-24'
+  target_go_live: '2026-02-21'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-14
+    title: Complete and return the security questionnaire
+    owner: p02
+    due: '2026-01-21'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+  - id: T-16
+    title: Finish SSO and SCIM configuration
+    owner: p06
+    due: '2026-02-09'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-17
+    title: Send sandbox access and the data dictionary
+    owner: p01
+    due: '2026-01-26'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-38
+    title: Connect and test the Dynamics 365 sync
+    owner: p02
+    due: '2026-02-11'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 878
+  current_avg: 594
+  change_pct: -32.3
+  power_users_quiet: 2
+  health_score: 62
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-03-02'
+  days_to_renewal: 332
+  arr_usd: 240000
+  champion: p03
+  exec_sponsor: p01
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 32.3% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Dovetail Metrics, a 130-person customer insights team, to be integrated over the coming
+    quarters
+  company: Dovetail Metrics
+  headcount: 130
+  evidence:
+  - n2
+

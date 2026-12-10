@@ -1,0 +1,320 @@
+Below is an account status brief, as YAML, written by an AI agent for a customer success team after a B2B software sale. It has a launch plan taken from a kickoff call, a usage-risk alert, a renewal summary and an expansion signal. Tasks and claims cite evidence ids (u = kickoff call line, e = email, n = news item, plus "contract" and "usage"). After the brief are the sources it was written from: the kickoff transcript, emails, news, the order form, usage data, the roster and the conventions to apply.
+
+Check every claim in the brief against the sources. Look for mistakes of any kind: wrong dates, numbers, owners or statuses; commitments or risks the sources show that the brief leaves out; claims the sources do not support or that are stronger than the sources say; evidence that does not say what is claimed; and recommendations that go against something the customer said. A claim can be wrong even when the brief is internally consistent.
+
+Categories:
+- missing: something that should be in the brief is absent
+- wrong_value: a date, number, status or other value is incorrect
+- unsupported: a claim, task or signal that is invented, or stronger than what the evidence says
+- dangling_reference: refers to a person or evidence id that does not exist
+- contradiction: the brief contradicts itself, a stated convention, or something the customer said
+- misattributed: assigned to the wrong person, company or source
+
+The objects you can name are: "plan" (kickoff date, go-live date), each task id (for example T-07), "risk" (the usage metrics, health score and cause), each recommended action id (R1, R2), "renewal" (renewal date, ARR, people, intent and open risks) and "expansion". If the problem is that something is missing, name the closest object: "plan" for a missing task, "renewal" for a missing open risk.
+
+For each problem give: the id of the affected object, one category, a short explanation, and your confidence (low, medium or high).
+The brief may or may not contain problems. Report only problems you believe are real; do not list anything you conclude is fine. If you find none, return an empty list.
+
+=== BRIEF ===
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Harborline Logistics
+  domain: harborline.example
+as_of: '2026-07-26'
+people:
+- id: p01
+  name: Ana Patel
+  org: vendor
+  role: Customer success manager
+- id: p02
+  name: Dev Tanaka
+  org: customer
+  role: Security lead
+- id: p03
+  name: Iris Patel
+  org: customer
+  role: Executive sponsor
+- id: p04
+  name: Maya Jain
+  org: vendor
+  role: Forward deployed engineer
+- id: p05
+  name: Quinn Bianchi
+  org: customer
+  role: Project lead
+- id: p06
+  name: Tara Tanaka
+  org: customer
+  role: IT lead
+plan:
+  kickoff_date: '2026-05-10'
+  target_go_live: '2026-06-14'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-03
+    title: Connect and test the HubSpot sync
+    owner: p04
+    due: '2026-05-28'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-05
+    title: Finish SSO and SCIM configuration
+    owner: p06
+    due: '2026-05-23'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-30
+    title: Schedule admin training for the Operations team
+    owner: p01
+    due: '2026-05-16'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-30
+    title: Send sandbox access and the data dictionary
+    owner: p01
+    due: '2026-05-14'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-38
+    title: Complete and return the security questionnaire
+    owner: p04
+    due: '2026-05-19'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 578
+  current_avg: 378
+  change_pct: -34.6
+  power_users_quiet: 2
+  health_score: 61
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-05-03'
+  days_to_renewal: 281
+  arr_usd: 245000
+  champion: p05
+  exec_sponsor: p03
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 34.6% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Nimbus Ledger, a 110-person platform engineering team, to be integrated this year
+  company: Nimbus Ledger
+  headcount: 110
+  evidence:
+  - n1
+
+
+=== SOURCES ===
+# Sources for a synthetic account (fictional company, people and numbers)
+account:
+  name: Harborline Logistics
+  domain: harborline.example
+as_of: '2026-07-26'
+kickoff_date: '2026-05-10'
+conventions:
+  health_bands:
+    Healthy: 80-100
+    Stable: 65-79
+    Watch: 40-64
+    At risk: 0-39
+  quiet_power_user_days: 7
+  usage_window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both
+    rounded to a whole number
+roster:
+- id: p01
+  name: Ana Patel
+  org: vendor
+  role: Customer success manager
+- id: p02
+  name: Dev Tanaka
+  org: customer
+  role: Security lead
+- id: p03
+  name: Iris Patel
+  org: customer
+  role: Executive sponsor
+- id: p04
+  name: Maya Jain
+  org: vendor
+  role: Forward deployed engineer
+- id: p05
+  name: Quinn Bianchi
+  org: customer
+  role: Project lead
+- id: p06
+  name: Tara Tanaka
+  org: customer
+  role: IT lead
+transcript:
+- id: u1
+  speaker: p01
+  text: Thanks everyone. Today we agree the path to go-live and who owns each step.
+- id: u2
+  speaker: p05
+  text: We need to be live by June 14. That date is tied to our budget review.
+- id: u3
+  speaker: p05
+  text: IT still needs a named owner for SSO and SCIM before we can go live.
+- id: u4
+  speaker: p06
+  text: That's me. I'll own SSO and SCIM and have the configuration finished by May 23.
+- id: u5
+  speaker: p01
+  text: I'll send sandbox access and the data dictionary by May 14.
+- id: u6
+  speaker: p02
+  text: Our security review needs the completed questionnaire by May 19.
+- id: u7
+  speaker: p04
+  text: Understood. I'll complete the questionnaire and send it over by May 19.
+- id: u8
+  speaker: p05
+  text: We also need the HubSpot sync working before launch.
+- id: u9
+  speaker: p04
+  text: I'll have it connected and tested by May 28.
+- id: u10
+  speaker: p05
+  text: Please schedule admin training for the Operations team. Not on Mondays though, that's our all-hands
+    day.
+- id: u11
+  speaker: p01
+  text: I'll book it and send invites by May 16.
+- id: u12
+  speaker: p03
+  text: If this goes well we may look at the Finance team next year, but there is no commitment.
+- id: u13
+  speaker: p03
+  text: We'll decide on renewal once we have seen the first year's numbers.
+- id: u14
+  speaker: p05
+  text: 'One heads-up: Dev Tanaka is leaving next quarter, so our security contact will change.'
+emails:
+- id: e1
+  date: '2026-05-14'
+  from: p01
+  to: p05
+  subject: Sandbox and data dictionary
+  text: Sandbox access and the data dictionary are in your inbox.
+- id: e2
+  date: '2026-05-16'
+  from: p01
+  to: p05
+  subject: Admin training
+  text: Admin training invites for the Operations team are sent. The first session is on May 27.
+- id: e3
+  date: '2026-05-20'
+  from: p02
+  to: p04
+  subject: Security questionnaire
+  text: Thanks, the security questionnaire is received. We will only come back to you if legal has questions.
+- id: e4
+  date: '2026-05-28'
+  from: p04
+  to: p05
+  subject: HubSpot sync
+  text: The HubSpot sync is connected and passing its test run.
+- id: e5
+  date: '2026-07-06'
+  from: p06
+  to: p01
+  subject: SSO and SCIM update
+  text: SSO is live for all admins. SCIM provisioning is still failing our group-sync test, so I cannot
+    sign it off yet. I will confirm once it passes.
+- id: e6
+  date: '2026-07-13'
+  from: p05
+  to: p01
+  subject: 'Support ticket: login loop'
+  text: 'Forwarding our ticket: after the identity provider certificate rotation on July 9, users hit
+    a login loop. Support fixed it on July 11, but several admins stopped logging in after that.'
+news:
+- id: n1
+  date: '2026-07-20'
+  text: Harborline Logistics announced it has acquired Nimbus Ledger, a 110-person platform engineering
+    team. The team will be integrated into Harborline Logistics over the coming quarters.
+- id: n2
+  date: '2026-07-17'
+  text: Calloway Partners has acquired Stonebridge AI, a 80-person data engineering firm, in an all-cash
+    deal.
+contract:
+  id: contract
+  order_id: ORD-1837
+  arr_usd: 245000
+  start_date: '2026-05-03'
+  term_months: 12
+  renewal_date: '2027-05-03'
+  pricing: usage-based, billed monthly in arrears
+usage:
+  id: usage
+  metric: weekly active users
+  weekly_active_users:
+  - week_start: '2026-06-14'
+    active_users: 406
+  - week_start: '2026-06-21'
+    active_users: 522
+  - week_start: '2026-06-28'
+    active_users: 565
+  - week_start: '2026-07-05'
+    active_users: 590
+  - week_start: '2026-07-12'
+    active_users: 378
+  - week_start: '2026-07-19'
+    active_users: 377
+  power_users:
+  - name: Ana Okafor
+    last_login: '2026-07-16'
+  - name: Elena Patel
+    last_login: '2026-07-23'
+  - name: Leo Chen
+    last_login: '2026-07-25'
+  - name: Leo Gomez
+    last_login: '2026-07-15'
+  - name: Quinn Dalton
+    last_login: '2026-07-25'
+

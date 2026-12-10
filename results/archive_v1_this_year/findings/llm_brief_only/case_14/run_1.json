@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-14",
+      "category": "misattributed",
+      "explanation": "The customer security questionnaire is owned by the vendor forward deployed engineer (p02). It would normally belong to the customer security lead (Jonas Fischer, p04). The due date of 2026-01-21 is also before the 2026-01-24 kickoff.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "Sending sandbox access and the data dictionary is assigned to the customer executive sponsor (p01). It looks like a vendor or technical owner task, such as p02.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-16",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-02-09 and is still 'in_progress' as of 2026-04-04, after the 2026-02-21 go-live. The open risks say SCIM is still failing. The status or timeline looks stale or inconsistent with go-live.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0195872,
+    "num_turns": 2,
+    "duration_ms": 7436,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1000
+  }
+}

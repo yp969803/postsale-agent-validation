@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login loop followed an identity provider certificate rotation, and the IT lead (Ana Novak, p05) owns the SSO work. Checking in with the project lead (p03) looks like the wrong contact.",
+      "confidence": "low"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The champion and the executive sponsor are both p04. The brief lists a separate project lead (p03), so the champion field may be a copy of the sponsor rather than a distinct champion.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011611900000000003,
+    "num_turns": 2,
+    "duration_ms": 8022,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 984
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "By the stated convention, current is the mean of the last two complete weeks (330 and 329, so about 330) and prior is the mean of 521 and 519, which is 520. The brief gives current_avg 401 and change_pct -22.9. The correct change is about -36.5%. The brief's own renewal open risk says 36.5%.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0298652,
+    "num_turns": 2,
+    "duration_ms": 10293,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1145
+  }
+}

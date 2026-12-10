@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-25",
+      "category": "wrong_value",
+      "explanation": "Due 2026-06-29 and still 'in_progress' as of 2026-09-02, and the target go-live of 2026-07-22 has also passed. The brief doesn't flag this as overdue or note that go-live slipped. This also matches the open SCIM failure risk.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-16",
+      "category": "misattributed",
+      "explanation": "A security questionnaire is owned by the vendor forward deployed engineer (p01), but the customer's security lead (p06) is the natural owner. p06 is not assigned to any task.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0111332,
+    "num_turns": 2,
+    "duration_ms": 7327,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 937
+  }
+}

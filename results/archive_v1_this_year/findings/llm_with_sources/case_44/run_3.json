@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The brief says the executive sponsor confirmed they intend to renew. In u13 he only says they will decide on renewal after seeing the first year's numbers. No intent has been confirmed.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The brief says Kestrel is 'to be integrated this year'. n1 says integration will happen 'over the coming quarters', which is not necessarily this year. The signal is also stated more firmly than the sources support. The sponsor's actual expansion comment (u12) is about the Compliance team next year, with no commitment, and the brief omits it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013779700000000002,
+    "num_turns": 2,
+    "duration_ms": 9109,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1180
+  }
+}

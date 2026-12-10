@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u79 is far outside the range of the other kickoff-call line ids (u2\u2013u14), so it likely doesn't exist. The task is also overdue: it was due 2026-02-05, and the go-live target of 2026-02-27 has already passed.",
+      "confidence": "medium"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The claim that the executive sponsor has confirmed renewal rests on a single kickoff-call line (u13). That is probably stronger than what was said, and it sits awkwardly beside the usage drop and the open SCIM risk.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-32",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is assigned to the vendor forward deployed engineer (p01). The customer's security lead (p03) seems the more likely owner.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013171700000000001,
+    "num_turns": 2,
+    "duration_ms": 8707,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1140
+  }
+}

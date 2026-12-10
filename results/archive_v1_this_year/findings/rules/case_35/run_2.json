@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "-17.9% does not follow from 710 to 498 (-29.9%).",
+      "confidence": "high",
+      "check": "change_pct_arith"
+    }
+  ],
+  "invalid": false
+}

@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Current WAU is the mean of weeks 03-30 and 04-06 (257 and 248), which is about 253, not 174. The prior mean of 407 is correct. The change is about -37.8%, not -57.2%.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "From 2026-04-13 to 2027-01-19 is 281 days, not 313.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says WAU is down 38.1%, which contradicts the risk section's -57.2%. The correct figure is about -37.8%.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0130951,
+    "num_turns": 2,
+    "duration_ms": 8330,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1111
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "misattributed",
+      "explanation": "In the kickoff (u9) Tara Kowalski (p03) committed to connect and test the Salesforce sync, and she sent the e4 confirmation. The brief names Rosa Patel (p02) as owner.",
+      "confidence": "high"
+    },
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The sources contain no health score. The value 48 appears to be invented, so the Watch band is also unsupported.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n2 says Nimbus Ledger will be integrated 'over the coming quarters'. The brief says 'this year', which is a firmer timeline than the source gives.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013984,
+    "num_turns": 2,
+    "duration_ms": 9326,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1200
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-19",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-09-12, before the 2026-09-17 go-live, and is still 'in_progress' on 2026-10-29. The brief doesn't flag it as overdue, and the renewal section says SCIM is still failing. The status or due date looks stale or inconsistent with the plan.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012275399999999999,
+    "num_turns": 2,
+    "duration_ms": 9513,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1050
+  }
+}

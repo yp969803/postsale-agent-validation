@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is assigned to the vendor forward deployed engineer (p02). The customer's Security lead (Ana Larsen, p03) would be the expected owner.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009760600000000001,
+    "num_turns": 2,
+    "duration_ms": 6536,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 799
+  }
+}

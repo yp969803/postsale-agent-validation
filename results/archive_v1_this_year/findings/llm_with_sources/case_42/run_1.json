@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "misattributed",
+      "explanation": "In the kickoff (u9) Tara Kowalski (p03) committed to connect and test the Salesforce sync by July 24, and e4 is from p03. The brief assigns the task to Rosa Patel (p02).",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "wrong_value",
+      "explanation": "n2 says Nimbus Ledger will be integrated over the coming quarters. The brief says it will be integrated 'this year', which is a more specific timeline than the source gives.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0305712,
+    "num_turns": 2,
+    "duration_ms": 8807,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1218
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-03",
+      "category": "misattributed",
+      "explanation": "Owner is p03 (customer security lead). In u11 the vendor CSM p04 said they would book the training and send invites by June 1, and e2 was sent by p04.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "Due date is 2026-05-23, which is before kickoff. In u6 and u7 the questionnaire was due June 6.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-29",
+      "category": "contradiction",
+      "explanation": "Id T-29 is used for two different tasks, the sandbox access task and the SSO/SCIM task. The ids should be unique.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "n2 says Vantage Holdings acquired Marlow Software. Cobalt Freight did not. The real Cobalt Freight acquisition is Nimbus Ledger, 180 people (n1). Marlow Software and the headcount of 100 are not a signal for this account.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0324352,
+    "num_turns": 2,
+    "duration_ms": 10249,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1402
+  }
+}

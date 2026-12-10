@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "The id T-30 is used for two different tasks: admin training scheduling and sandbox/data dictionary. Task ids should be unique, so the references are ambiguous.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0302092,
+    "num_turns": 2,
+    "duration_ms": 10648,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1179
+  }
+}

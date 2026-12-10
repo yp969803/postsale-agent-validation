@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "From the as-of date 2026-05-04 to the renewal date 2027-02-23 is 295 days, not 281.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n2 says Kestrel will be integrated 'over the coming quarters', not 'this year'. The acquisition is also not a vendor expansion signal, and the customer said any Sales Operations expansion carries no commitment (u12).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013758100000000002,
+    "num_turns": 2,
+    "duration_ms": 9807,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1177
+  }
+}

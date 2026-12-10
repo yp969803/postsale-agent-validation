@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-16",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-08-20 is before the kickoff date of 2026-08-22, yet the task cites kickoff call lines (u5) as its source. A task from the kickoff call can't be due before the call.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013394800000000002,
+    "num_turns": 2,
+    "duration_ms": 9552,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1162
+  }
+}

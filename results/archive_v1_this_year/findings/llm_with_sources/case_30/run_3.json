@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "The task is marked done, but the 27 July email from the IT lead says SCIM provisioning is still failing its group-sync test and is not signed off. Only SSO is live. The brief's own open risks also say SCIM is failing.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The brief says the executive sponsor confirmed intent to renew. In u13 she only said they would decide on renewal after seeing the first year's numbers. No commitment was made.",
+      "confidence": "high"
+    },
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The usage drop is attributed to a login loop after the certificate rotation, not to a lack of adoption. The cited evidence u10 is about scheduling Finance admin training, so it does not support an adoption workshop.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0151886,
+    "num_turns": 2,
+    "duration_ms": 10935,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1321
+  }
+}

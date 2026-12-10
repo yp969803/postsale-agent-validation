@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-35",
+      "category": "dangling_reference",
+      "explanation": "Owner p15 does not exist in the people list.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-24",
+      "category": "wrong_value",
+      "explanation": "The due date was 2026-07-19, which is before the go-live date of 2026-08-08. As of 2026-09-19 the task is still 'in_progress'. It is about two months overdue and the go-live has passed, yet the plan shows no slip or revised date.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p04). The customer security lead (p05) is the likelier owner, and p05 owns no task.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0211192,
+    "num_turns": 2,
+    "duration_ms": 8507,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1124
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The source (n2) says Nimbus Ledger will be integrated 'over the coming quarters'. The brief says 'this year', which is a firmer timeline than the source gives.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0286392,
+    "num_turns": 2,
+    "duration_ms": 9569,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1024
+  }
+}

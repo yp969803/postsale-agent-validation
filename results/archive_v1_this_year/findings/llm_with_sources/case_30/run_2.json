@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "T-23 is marked done, but the 27 July email (e5) says SSO is live while SCIM is still failing its group-sync test and has not been signed off. The task is only partly complete.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The brief says the executive sponsor confirmed they intend to renew. In u13 she only said they will decide on renewal after seeing the first year's numbers, so there is no confirmation. This also conflicts with the usage-drop risk.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The brief says Dovetail is to be integrated 'this year', but n2 says 'over the coming quarters'. The brief also does not reflect u12, where the sponsor said any Support team expansion next year carries no commitment. Dovetail is an acquisition by the customer, so calling it an expansion signal is weak.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.015346600000000002,
+    "num_turns": 2,
+    "duration_ms": 10027,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1336
+  }
+}

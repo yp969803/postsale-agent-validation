@@ -1,0 +1,133 @@
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Meridian Health Labs
+  domain: meridianlabs.example
+as_of: '2026-04-22'
+people:
+- id: p01
+  name: Rosa Kowalski
+  org: customer
+  role: Executive sponsor
+- id: p02
+  name: Ana Okafor
+  org: customer
+  role: Security lead
+- id: p03
+  name: Iris Kowalski
+  org: vendor
+  role: Forward deployed engineer
+- id: p04
+  name: Nikhil Larsen
+  org: customer
+  role: Project lead
+- id: p05
+  name: Dev Novak
+  org: customer
+  role: IT lead
+- id: p06
+  name: Ana Silva
+  org: vendor
+  role: Customer success manager
+plan:
+  kickoff_date: '2026-02-04'
+  target_go_live: '2026-03-11'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-01
+    title: Finish SSO and SCIM configuration
+    owner: p05
+    due: '2026-02-19'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-07
+    title: Connect and test the HubSpot sync
+    owner: p03
+    due: '2026-02-23'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-12
+    title: Complete and return the security questionnaire
+    owner: p03
+    due: '2026-02-12'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+  - id: T-15
+    title: Send sandbox access and the data dictionary
+    owner: p06
+    due: '2026-02-06'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-36
+    title: Schedule admin training for the Support team
+    owner: p06
+    due: '2026-02-11'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 516
+  current_avg: 323
+  change_pct: -37.4
+  power_users_quiet: 2
+  health_score: 48
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-01-28'
+  days_to_renewal: 281
+  arr_usd: 185000
+  champion: p04
+  exec_sponsor: p01
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 37.4% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Tallow and Finch, a 80-person platform engineering team, to be integrated over the
+    coming quarters
+  company: Tallow and Finch
+  headcount: 80
+  evidence:
+  - n1

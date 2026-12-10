@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "Marked done, but the 27 July email (e5) says SCIM provisioning still fails the group-sync test and has not been signed off. Only SSO is live. The brief's own open risks say SCIM is still failing.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The brief says the exec sponsor confirmed intent to renew. In u13 she only said they will decide on renewal after seeing the first year's numbers, so no intent is confirmed.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0136738,
+    "num_turns": 2,
+    "duration_ms": 9770,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1169
+  }
+}

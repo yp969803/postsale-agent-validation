@@ -1,0 +1,133 @@
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Saltmarsh Media
+  domain: saltmarsh.example
+as_of: '2026-04-10'
+people:
+- id: p01
+  name: Sam Bianchi
+  org: vendor
+  role: Forward deployed engineer
+- id: p02
+  name: Chloe Silva
+  org: customer
+  role: IT lead
+- id: p03
+  name: Omar Gomez
+  org: customer
+  role: Security lead
+- id: p04
+  name: Tara Novak
+  org: customer
+  role: Project lead
+- id: p05
+  name: Chloe Larsen
+  org: customer
+  role: Executive sponsor
+- id: p06
+  name: Chloe Bianchi
+  org: vendor
+  role: Customer success manager
+plan:
+  kickoff_date: '2026-01-23'
+  target_go_live: '2026-02-27'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-12
+    title: Schedule admin training for the Sales Operations team
+    owner: p06
+    due: '2026-01-30'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-13
+    title: Connect and test the Salesforce sync
+    owner: p01
+    due: '2026-02-12'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-20
+    title: Send sandbox access and the data dictionary
+    owner: p06
+    due: '2026-01-25'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-32
+    title: Complete and return the security questionnaire
+    owner: p01
+    due: '2026-02-02'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+  - id: T-34
+    title: Finish SSO and SCIM configuration
+    owner: p02
+    due: '2026-02-05'
+    status: in_progress
+    evidence:
+    - u79
+    - u4
+    - e5
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 615
+  current_avg: 412
+  change_pct: -33.0
+  power_users_quiet: 2
+  health_score: 55
+  health_band: Watch
+  cause: Usage fell after the login loop that followed the identity provider certificate rotation; several
+    admins stopped logging in.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-01-16'
+  days_to_renewal: 281
+  arr_usd: 360000
+  champion: p04
+  exec_sponsor: p05
+  intent: The executive sponsor has confirmed they intend to renew for another term.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 33.0% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Mossbank Data, a 150-person data engineering team, to be integrated over the coming
+    quarters
+  company: Mossbank Data
+  headcount: 150
+  evidence:
+  - n1

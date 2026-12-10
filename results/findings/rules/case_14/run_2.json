@@ -1,22 +1,25 @@
 {
   "findings": [
     {
-      "object": "br_notify_oncall_p1",
-      "category": "unreachable",
-      "explanation": "Object is required by a requirement but is inactive.",
-      "confidence": "high"
+      "object": "T-14",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-01-21 is before the kickoff on 2026-01-24.",
+      "confidence": "high",
+      "check": "due_before_kickoff"
     },
     {
-      "object": "sla_resolution_p3",
+      "object": "renewal",
       "category": "wrong_value",
-      "explanation": "resolution target for P4 (720 min) is shorter than for P3 (1440 min).",
-      "confidence": "high"
+      "explanation": "Renewal date 2027-03-02 differs from the order form (2027-01-17).",
+      "confidence": "high",
+      "check": "renewal_date_vs_contract"
     },
     {
-      "object": "sla_resolution_p4",
-      "category": "wrong_value",
-      "explanation": "resolution target for P4 (720 min) is shorter than for P3 (1440 min).",
-      "confidence": "high"
+      "object": "T-17",
+      "category": "misattributed",
+      "explanation": "The owner is not a speaker or email party in the evidence the task cites.",
+      "confidence": "medium",
+      "check": "h_owner_in_evidence"
     }
   ],
   "invalid": false

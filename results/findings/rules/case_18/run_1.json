@@ -1,4 +1,26 @@
 {
-  "findings": [],
+  "findings": [
+    {
+      "object": "T-37",
+      "category": "dangling_reference",
+      "explanation": "Evidence 'u60' does not exist in the sources.",
+      "confidence": "high",
+      "check": "dangling_evidence"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "ARR 259000 differs from the order form (305000).",
+      "confidence": "high",
+      "check": "arr_vs_contract"
+    },
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Score 45 is band Watch, not Stable.",
+      "confidence": "high",
+      "check": "health_band_vs_score"
+    }
+  ],
   "invalid": false
 }

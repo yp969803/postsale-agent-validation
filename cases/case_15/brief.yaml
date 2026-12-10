@@ -1,0 +1,132 @@
+# Synthetic account brief (fictional company, people and numbers)
+account:
+  name: Ridgeback Biotech
+  domain: ridgeback.example
+as_of: '2026-08-13'
+people:
+- id: p01
+  name: Priya Mensah
+  org: vendor
+  role: Forward deployed engineer
+- id: p02
+  name: Leo Ito
+  org: customer
+  role: Executive sponsor
+- id: p03
+  name: Grace Okafor
+  org: customer
+  role: Security lead
+- id: p04
+  name: Chloe Quintero
+  org: vendor
+  role: Customer success manager
+- id: p05
+  name: Femi Rao
+  org: customer
+  role: IT lead
+- id: p06
+  name: Quinn Eriksen
+  org: customer
+  role: Project lead
+plan:
+  kickoff_date: '2026-06-04'
+  target_go_live: '2026-07-02'
+  go_live_evidence:
+  - u2
+  tasks:
+  - id: T-02
+    title: Finish SSO and SCIM configuration
+    owner: p05
+    due: '2026-06-16'
+    status: in_progress
+    evidence:
+    - u3
+    - u4
+    - e5
+  - id: T-11
+    title: Schedule admin training for the Sales Operations team
+    owner: p04
+    due: '2026-06-09'
+    status: done
+    evidence:
+    - u10
+    - u11
+    - e2
+  - id: T-17
+    title: Send sandbox access and the data dictionary
+    owner: p04
+    due: '2026-06-07'
+    status: done
+    evidence:
+    - u5
+    - e1
+  - id: T-35
+    title: Connect and test the Dynamics 365 sync
+    owner: p01
+    due: '2026-06-22'
+    status: done
+    evidence:
+    - u8
+    - u9
+    - e4
+  - id: T-36
+    title: Complete and return the security questionnaire
+    owner: p01
+    due: '2026-06-15'
+    status: done
+    evidence:
+    - u6
+    - u7
+    - e3
+risk:
+  metric: weekly_active_users
+  window: current = mean of the last 2 complete weeks, prior = mean of the 2 weeks before, both rounded
+    to a whole number
+  prior_avg: 818
+  current_avg: 528
+  change_pct: -35.5
+  power_users_quiet: 2
+  health_score: 62
+  health_band: Watch
+  cause: Usage fell because of a pricing dispute with the customer's finance team.
+  cause_evidence:
+  - e6
+  - usage
+  actions:
+  - id: R1
+    action: Book an adoption workshop for the admin users
+    proposed_day: Wednesday
+    evidence:
+    - u10
+    - usage
+  - id: R2
+    action: Check in with the project lead about the login issues
+    proposed_day: Thursday
+    evidence:
+    - e6
+renewal:
+  renewal_date: '2027-05-28'
+  days_to_renewal: 288
+  arr_usd: 275000
+  champion: p06
+  exec_sponsor: p02
+  intent: Undecided. The executive sponsor will decide after reviewing first-year usage.
+  intent_evidence:
+  - u13
+  open_risks:
+  - text: Weekly active users down 35.5% over the last two weeks
+    evidence:
+    - usage
+  - text: SCIM provisioning is still failing its group-sync test
+    evidence:
+    - e5
+  - text: The security contact is changing next quarter
+    evidence:
+    - u14
+expansion:
+  signal: Acquired Mossbank Data, a 180-person data engineering team, to be integrated over the coming
+    quarters
+  company: Mossbank Data
+  headcount: 180
+  evidence:
+  - n2

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "Two different tasks share the id T-30 (admin training scheduling and sandbox access), so the task id is not unique and the tasks can't be referenced unambiguously.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-38",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by p04, the vendor's forward deployed engineer. The customer's security lead (p02, Dev Tanaka) would normally complete and return it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011576500000000002,
+    "num_turns": 2,
+    "duration_ms": 7808,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 981
+  }
+}

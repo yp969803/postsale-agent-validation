@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says weekly active users are down 30.2%. The risk section gives 318 to 296, which is -6.9%.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "From the as_of date 2026-08-17 to the renewal date 2027-06-01 is 287 days, not 288.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-05",
+      "category": "unsupported",
+      "explanation": "The task cites only u10, the same line used for the adoption workshop. A vendor-owned data-quality audit of the customer's warehouse looks invented. It is also past due and still in progress.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-06",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer. The customer's security lead (Kira Novak, p03) would be expected to complete it.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0144976,
+    "num_turns": 2,
+    "duration_ms": 10393,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1272
+  }
+}

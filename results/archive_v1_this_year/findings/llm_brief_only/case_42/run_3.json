@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-02",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p03), while the customer's Security lead (p04) is not assigned to anything. The owner looks wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login issues followed an identity provider certificate rotation, which is an IT matter. The check-in is addressed to the project lead (p01) instead of the IT lead (p02), who owns the SSO work.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0134407,
+    "num_turns": 2,
+    "duration_ms": 8448,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1167
+  }
+}

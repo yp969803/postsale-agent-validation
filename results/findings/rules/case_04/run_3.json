@@ -1,16 +1,11 @@
 {
   "findings": [
     {
-      "object": "br_compute_priority",
-      "category": "conflict",
-      "explanation": "Business rules ['br_compute_priority', 'br_notify_oncall_p1'] on 'incident' run 'before' with the same order 100; execution order is undefined.",
-      "confidence": "medium"
-    },
-    {
-      "object": "br_notify_oncall_p1",
-      "category": "conflict",
-      "explanation": "Business rules ['br_compute_priority', 'br_notify_oncall_p1'] on 'incident' run 'before' with the same order 100; execution order is undefined.",
-      "confidence": "medium"
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "2 tasks share the id T-30.",
+      "confidence": "high",
+      "check": "duplicate_task_id"
     }
   ],
   "invalid": false

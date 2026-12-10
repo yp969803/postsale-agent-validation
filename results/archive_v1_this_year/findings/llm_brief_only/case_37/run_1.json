@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-25",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor FDE (p02), while the customer's security lead (p05, Tara Larsen) is the natural owner. The owner looks wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login and SSO certificate issues sit with the customer IT lead (p06), who owns the SSO task. The action targets the project lead instead.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0206832,
+    "num_turns": 2,
+    "duration_ms": 8805,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1082
+  }
+}

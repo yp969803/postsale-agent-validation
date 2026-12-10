@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-28",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p01). The customer's security lead (Chloe Kowalski, p06) would be the more likely owner or source of answers. Also, the due date 2026-05-23 is a Saturday.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0201072,
+    "num_turns": 2,
+    "duration_ms": 8124,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1020
+  }
+}

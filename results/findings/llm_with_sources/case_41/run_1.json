@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "From the as_of date 2026-05-04 to the renewal date 2027-02-23 is 295 days, not 281.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0295272,
+    "num_turns": 2,
+    "duration_ms": 8665,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1108
+  }
+}

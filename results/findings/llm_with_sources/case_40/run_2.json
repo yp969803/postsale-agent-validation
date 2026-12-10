@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-16",
+      "category": "wrong_value",
+      "explanation": "Due date is 2026-08-20, but in the kickoff (u5) Femi Jain committed to send sandbox access and the data dictionary by August 26. The 08-20 date is also before the 08-22 kickoff.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0123004,
+    "num_turns": 2,
+    "duration_ms": 8999,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1031
+  }
+}

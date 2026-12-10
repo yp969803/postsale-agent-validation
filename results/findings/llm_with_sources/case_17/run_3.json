@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Usage figures are wrong. The last two complete weeks (07-12 and 07-19) average 329.5, which rounds to 330, not 401. The prior two weeks (06-28 and 07-05) average 520, which matches. The change is therefore about -36.5%, not -22.9%. The brief's own open risk also says 36.5%.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012688499999999998,
+    "num_turns": 2,
+    "duration_ms": 8484,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1070
+  }
+}

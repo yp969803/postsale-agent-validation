@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-21",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p02). The customer's security lead (p01) is more likely the owner, since p01 appears nowhere in the tasks.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-28",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-05-10, which is a Sunday. It is still 'in_progress' on 2026-06-26, well after the 2026-05-22 go-live date. The status or due date looks stale, and the plan does not say whether go-live happened.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011841600000000002,
+    "num_turns": 2,
+    "duration_ms": 7679,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1007
+  }
+}

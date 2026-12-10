@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-37",
+      "category": "unsupported",
+      "explanation": "No one in the kickoff call, the emails or the other sources asks for or assigns a data-quality audit of the customer's warehouse. The cited evidence u2 is only the April 7 go-live statement. The task, its owner and its due date appear to be invented.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0133276,
+    "num_turns": 2,
+    "duration_ms": 9711,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1134
+  }
+}

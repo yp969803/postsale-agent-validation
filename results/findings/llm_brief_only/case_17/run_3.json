@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says weekly active users are down 36.5%, but the risk section gives 520 to 401, which is -22.9%.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-36",
+      "category": "misattributed",
+      "explanation": "Completing and returning the customer's security questionnaire would be owned by the customer's security lead (p04, Chloe Hart). It is assigned to the vendor FDE p05 instead.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0102878,
+    "num_turns": 2,
+    "duration_ms": 7224,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 852
+  }
+}

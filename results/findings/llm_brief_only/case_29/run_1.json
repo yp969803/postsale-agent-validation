@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-15",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by vendor forward deployed engineer Jonas Tanaka (p04). It should belong to the customer's security lead, Sam Patel (p03).",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-11",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-07-12 and the target go-live was 2026-07-19, but the brief is as of 2026-08-30. It is still in progress, with SCIM failing, and the plan has no revised go-live date or overdue flag.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0215312,
+    "num_turns": 2,
+    "duration_ms": 8307,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1190
+  }
+}

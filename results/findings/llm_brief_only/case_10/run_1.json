@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login issues come from an identity provider certificate rotation and SSO. The IT lead (p03), who owns the SSO/SCIM task, seems the better contact than the project lead (p04).",
+      "confidence": "low"
+    },
+    {
+      "object": "T-38",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-07-29 and is still in progress at 2026-09-18, after the 2026-08-07 target go-live. The brief doesn't flag that it is overdue or that go-live status is unclear.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.019577200000000003,
+    "num_turns": 2,
+    "duration_ms": 7489,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 969
+  }
+}

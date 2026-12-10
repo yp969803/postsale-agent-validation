@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Health score is 45 and the band is 'Stable'. That does not fit a 32.9% drop in weekly active users, two quiet power users and an open renewal. The band should be an at-risk one.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-37",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u60 is far outside the range of kickoff call lines cited elsewhere (u2 to u14). It looks like a nonexistent line.",
+      "confidence": "medium"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The claim that the 45 staff will be 'onboarded over the coming quarters' reads like an inference. A news item about a new office would not normally say this, and it is the only evidence cited.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.021707200000000003,
+    "num_turns": 2,
+    "duration_ms": 10161,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1180
+  }
+}

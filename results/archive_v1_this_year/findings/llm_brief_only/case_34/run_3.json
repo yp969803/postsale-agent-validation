@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "dangling_reference",
+      "explanation": "Cites evidence id u79, which is far outside the range of the other kickoff-call line ids (u2\u2013u14) and likely doesn't exist.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-32",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by the vendor FDE (p01). The customer's security lead (p03) would normally complete and return it.",
+      "confidence": "low"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The intent is stated as a firm confirmation by the executive sponsor, but it cites only a single kickoff-call line. That is likely stronger than what was said, and it sits alongside a usage drop and SCIM problems.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011924500000000001,
+    "num_turns": 2,
+    "duration_ms": 8531,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1015
+  }
+}

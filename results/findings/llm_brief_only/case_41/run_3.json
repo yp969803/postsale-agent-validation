@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "days_to_renewal is 281, but 2026-05-04 to 2027-02-23 is 295 days.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011021600000000003,
+    "num_turns": 2,
+    "duration_ms": 8193,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 925
+  }
+}

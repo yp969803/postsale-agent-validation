@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The expansion signal is the customer's acquisition of Mossbank Data, but the news gives no sign that this means more seats or spend. The only expansion talk is u12, where the sponsor says Sales Operations might come next year with no commitment, and the brief omits it. The brief also says the team will be integrated 'this year', while the news says 'over the coming quarters'.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0292332,
+    "num_turns": 2,
+    "duration_ms": 8823,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1087
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "change_pct is -20.0, but 432 to 288 is a 33.3% drop. The renewal open risk also says 33.3%.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-39",
+      "category": "wrong_value",
+      "explanation": "The task is due 2026-08-13, one day before the kickoff on 2026-08-14. A task from the kickoff call cannot be due before the kickoff, and it is marked done.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-21",
+      "category": "dangling_reference",
+      "explanation": "Evidence id u89 looks like it does not exist. The other kickoff call line ids are u2 to u14.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.010734299999999999,
+    "num_turns": 2,
+    "duration_ms": 7410,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 896
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-37",
+      "category": "unsupported",
+      "explanation": "The data-quality audit task cites only u2, which is the go-live evidence. It has no task-specific source such as a call line or email, so it looks invented.",
+      "confidence": "medium"
+    },
+    {
+      "object": "R2",
+      "category": "wrong_value",
+      "explanation": "The login issue stems from the identity provider certificate rotation, which is an SSO matter. The IT lead (p03), who owns the SSO task, is the more fitting contact rather than the project lead. The check-in target looks misassigned.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0214672,
+    "num_turns": 2,
+    "duration_ms": 8867,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1126
+  }
+}

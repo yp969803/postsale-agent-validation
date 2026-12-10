@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "3 quiet power users, but the usage data shows 2.",
+      "confidence": "high",
+      "check": "power_users_vs_table"
+    }
+  ],
+  "invalid": false
+}

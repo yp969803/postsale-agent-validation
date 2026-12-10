@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "contradiction",
+      "explanation": "T-23 (SSO and SCIM configuration) is marked done. The renewal open risks say SCIM provisioning is still failing its group-sync test, citing e5, which is also T-23's evidence.",
+      "confidence": "medium"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The intent statement says the executive sponsor has confirmed they will renew. This is likely stronger than the cited kickoff-call line (u13) supports. It also sits alongside a 35% usage drop and other open risks.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-36",
+      "category": "misattributed",
+      "explanation": "Completing and returning the customer's security questionnaire is owned by the vendor forward deployed engineer (p02). The customer's security lead (p05) seems the more likely owner.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0119509,
+    "num_turns": 2,
+    "duration_ms": 7443,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1018
+  }
+}

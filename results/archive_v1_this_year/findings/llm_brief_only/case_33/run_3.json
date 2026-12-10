@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The adoption workshop for admins cites u10, which is the kickoff line behind the Procurement admin training task (T-36). It doesn't obviously support a workshop. The usage-drop cause (e6) points to a login issue, not an adoption gap.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The customer security questionnaire is owned by the vendor forward deployed engineer (p05). The customer's security lead (p03) would be the more natural owner.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0124804,
+    "num_turns": 2,
+    "duration_ms": 8075,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1071
+  }
+}

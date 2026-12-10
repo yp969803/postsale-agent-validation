@@ -1,11 +1,4 @@
 {
-  "findings": [
-    {
-      "object": "acl_proc_bank_read",
-      "category": "dangling_reference",
-      "explanation": "Role 'finance_approvers' is not defined.",
-      "confidence": "high"
-    }
-  ],
+  "findings": [],
   "invalid": false
 }

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "missing",
+      "explanation": "The brief omits that Chloe Bianchi, the customer's security lead, is leaving next quarter (u14), so the security contact will change. This is not listed as an open risk, and the security contact is not flagged for handover.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0125807,
+    "num_turns": 2,
+    "duration_ms": 8927,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1060
+  }
+}

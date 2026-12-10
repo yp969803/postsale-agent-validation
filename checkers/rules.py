@@ -1,150 +1,142 @@
 #!/usr/bin/env python3
-"""Deterministic linter: integrity.py checks plus a few best-practice rules.
+"""Deterministic checker: exact lookups and arithmetic against the sources, plus three cheap heuristics.
 
-Output: {"findings": [{"object", "category", "explanation", "confidence"}]}
+Output: {"findings": [{"object", "category", "explanation", "confidence", "check"}]}
 
-Caveat for anyone reading results: the best-practice rules below were written by the benchmark
-author AFTER designing the fault catalog, so they are not blind. They are a plausible but
-optimistic stand-in for a generic linter. They were not tuned on the held-out cases.
+Structural checks need no language understanding: every id must exist, dates and percentages must
+follow from the order form and usage data, and the health band must match the score.
 
-This checker reads the config plus the shared baseline requirements file (needed for the
-traceability checks it inherits from integrity.py).
+The three heuristics (names start with h_) are the only attempt at reading text. They were written
+AFTER the fault catalog, so they are not blind and the semantic score of this checker is generous.
 
-Usage: python3 checkers/rules.py case.yaml
+Usage: python3 checkers/rules.py cases/case_01
 """
 import json
+import re
 import sys
-from collections import defaultdict
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import integrity  # noqa: E402
+import account as acc  # noqa: E402
 
 NAME = "rules"
+STRUCTURAL = ["dangling_evidence", "dangling_owner", "duplicate_task_id", "due_before_kickoff",
+              "renewal_date_vs_contract", "days_to_renewal_arith", "arr_vs_contract", "change_pct_arith",
+              "usage_avg_vs_table", "power_users_vs_table", "health_band_vs_score"]
+STOP = set("the and for with from that this have will your their about after before into over under team "
+           "send complete return finish book check".split())
 
 
-def _finding(obj, category, explanation, confidence):
-    return {"object": obj, "category": category, "explanation": explanation, "confidence": confidence}
+def _f(check, obj, category, explanation, confidence="high"):
+    return {"object": obj, "category": category, "explanation": explanation, "confidence": confidence,
+            "check": check}
 
 
-def _choices(cfg):
-    return {(t["id"], f["name"]): [str(c) for c in f.get("choices", [])]
-            for t in cfg["tables"] for f in t["fields"] if f.get("type") == "choice"}
+def _d(s):
+    return date.fromisoformat(s)
 
 
-def bp_broad_field_acl(cfg):
+def iter_evidence(b):
+    yield "plan", b["plan"]["go_live_evidence"]
+    for t in b["plan"]["tasks"]:
+        yield t["id"], t["evidence"]
+    yield "risk", b["risk"]["cause_evidence"]
+    for a in b["risk"]["actions"]:
+        yield a["id"], a["evidence"]
+    yield "renewal", b["renewal"]["intent_evidence"]
+    for r in b["renewal"]["open_risks"]:
+        yield "renewal", r["evidence"]
+    yield "expansion", b["expansion"]["evidence"]
+
+
+def structural(b, s):
+    out, known, people = [], acc.evidence_ids(s), {p["id"] for p in b["people"]}
+    for oid, ev in iter_evidence(b):
+        for e in ev:
+            if e not in known:
+                out.append(_f("dangling_evidence", oid, "dangling_reference",
+                              f"Evidence '{e}' does not exist in the sources."))
+    tasks = b["plan"]["tasks"]
+    for t in tasks:
+        if t["owner"] not in people:
+            out.append(_f("dangling_owner", t["id"], "dangling_reference",
+                          f"Owner '{t['owner']}' is not a person in the roster."))
+        if _d(t["due"]) < _d(b["plan"]["kickoff_date"]):
+            out.append(_f("due_before_kickoff", t["id"], "wrong_value",
+                          f"Due date {t['due']} is before the kickoff on {b['plan']['kickoff_date']}."))
+    for tid, n in Counter(t["id"] for t in tasks).items():
+        if n > 1:
+            out.append(_f("duplicate_task_id", tid, "contradiction", f"{n} tasks share the id {tid}."))
+    r, k, c = b["renewal"], b["risk"], s["contract"]
+    if r["renewal_date"] != c["renewal_date"]:
+        out.append(_f("renewal_date_vs_contract", "renewal", "wrong_value",
+                      f"Renewal date {r['renewal_date']} differs from the order form ({c['renewal_date']})."))
+    days = (_d(r["renewal_date"]) - _d(b["as_of"])).days
+    if r["days_to_renewal"] != days:
+        out.append(_f("days_to_renewal_arith", "renewal", "wrong_value",
+                      f"{r['days_to_renewal']} days to renewal, but {r['renewal_date']} is {days} days after "
+                      f"{b['as_of']}."))
+    if r["arr_usd"] != c["arr_usd"]:
+        out.append(_f("arr_vs_contract", "renewal", "wrong_value",
+                      f"ARR {r['arr_usd']} differs from the order form ({c['arr_usd']})."))
+    if abs(acc.pct_change(k["prior_avg"], k["current_avg"]) - k["change_pct"]) > 0.1:
+        out.append(_f("change_pct_arith", "risk", "wrong_value",
+                      f"{k['change_pct']}% does not follow from {k['prior_avg']} to {k['current_avg']} "
+                      f"({acc.pct_change(k['prior_avg'], k['current_avg'])}%)."))
+    prior, cur = acc.usage_averages(s)
+    if (k["prior_avg"], k["current_avg"]) != (prior, cur):
+        out.append(_f("usage_avg_vs_table", "risk", "wrong_value",
+                      f"Usage averages {k['prior_avg']} -> {k['current_avg']} differ from the usage data "
+                      f"({prior} -> {cur})."))
+    if k["power_users_quiet"] != acc.quiet_count(s):
+        out.append(_f("power_users_vs_table", "risk", "wrong_value",
+                      f"{k['power_users_quiet']} quiet power users, but the usage data shows "
+                      f"{acc.quiet_count(s)}."))
+    if k["health_band"] != acc.band_for(k["health_score"]):
+        out.append(_f("health_band_vs_score", "risk", "contradiction",
+                      f"Score {k['health_score']} is band {acc.band_for(k['health_score'])}, not "
+                      f"{k['health_band']}."))
+    return out
+
+
+def _words(text):
+    return {w for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in STOP}
+
+
+def heuristics(b, s):
     out = []
-    for a in cfg["acls"]:
-        if a.get("field") and a.get("active", True) and len(a.get("roles") or []) > 1:
-            out.append(_finding(a["id"], "over_permissive",
-                                f"Field-level ACL on '{a['field']}' grants {len(a['roles'])} roles {a['roles']}; "
-                                "sensitive fields should be limited to the narrowest role.", "medium"))
-    return out
-
-
-def bp_never_matching_condition(cfg):
-    choices, out = _choices(cfg), []
-    for t in integrity.OBJECT_TYPES:
-        for o in cfg[t]:
-            c = o.get("condition")
-            if not isinstance(c, dict) or (o.get("table"), c.get("field")) not in choices:
-                continue
-            valid = choices[(o["table"], c["field"])]
-            vals = c["value"] if isinstance(c["value"], list) else [c["value"]]
-            bad = [v for v in vals if str(v) not in valid]
-            if c.get("op") in ("eq", "in") and bad:
-                never = len(bad) == len(vals)
-                out.append(_finding(o["id"], "unreachable",
-                                    f"Condition on '{c['field']}' uses {bad}, not in the field's choices {valid}"
-                                    + ("; the condition can never match." if never else "; part of it can never match."),
-                                    "high" if never else "low"))
-    return out
-
-
-def bp_catch_all_shadows(cfg):
-    out, by_table = [], defaultdict(list)
-    for r in cfg["assignment_rules"]:
-        if r.get("active", True):
-            by_table[r["table"]].append(r)
-    for table, rules in by_table.items():
-        rules.sort(key=lambda r: r["order"])
-        for i, r in enumerate(rules):
-            if r.get("condition") is None and rules[i + 1:]:
-                later = [x["id"] for x in rules[i + 1:]]
-                msg = f"Catch-all rule '{r['id']}' (order {r['order']}) runs before {later}, which can never be reached."
-                out += [_finding(x, "unreachable", msg, "high") for x in [r["id"]] + later]
-    return out
-
-
-def bp_business_rule_order_tie(cfg):
-    groups = defaultdict(list)
-    for b in cfg["business_rules"]:
-        if b.get("active", True):
-            groups[(b["table"], b["when"], b["order"])].append(b["id"])
-    return [_finding(i, "conflict", f"Business rules {ids} on '{t}' run '{w}' with the same order {o}; "
-                                    "execution order is undefined.", "medium")
-            for (t, w, o), ids in groups.items() if len(ids) > 1 for i in ids]
-
-
-def bp_approval_without_approvers(cfg):
-    return [_finding(a["id"], "missing", "Approval rule is active, not auto-approve, and lists no approvers.", "high")
-            for a in cfg["approval_rules"]
-            if a.get("active", True) and not a.get("auto_approve") and not a.get("approvers")]
-
-
-def bp_escalation_chain(cfg):
-    tiers = sorted((a for a in cfg["approval_rules"] if a.get("type") == "tier" and a.get("active", True)),
-                   key=lambda a: a["min_amount"])
-    out = []
-    for lo, hi in zip(tiers, tiers[1:]):
-        A, B = lo.get("approvers") or [], hi.get("approvers") or []
-        if B[:len(A)] != A:
-            msg = f"Approvers of '{hi['id']}' {B} do not start with those of the lower tier '{lo['id']}' {A}."
-            out += [_finding(x["id"], "wrong_value", msg, "medium") for x in (lo, hi)]
-        elif len(B) <= len(A):
-            msg = f"Higher tier '{hi['id']}' adds no approver beyond lower tier '{lo['id']}'."
-            out += [_finding(x["id"], "missing", msg, "medium") for x in (lo, hi)]
-    return out
-
-
-def bp_priority_matrix(cfg):
-    choices, out = _choices(cfg), []
-    for b in cfg["business_rules"]:
-        act = b.get("action") or {}
-        if act.get("type") != "compute_field" or not isinstance(act.get("matrix"), dict):
+    for t in b["plan"]["tasks"]:
+        cited = [e for e in t["evidence"] if e in acc.evidence_ids(s)]
+        if not cited:
             continue
-        produced = set(act["matrix"].values())
-        for v in choices.get((b["table"], act["field"]), []):
-            if v not in produced:
-                out.append(_finding(b["id"], "unreachable",
-                                    f"The matrix never produces {act['field']} value '{v}'.", "medium"))
-        cells = {tuple(int(x) for x in k.split("-")): int(str(p)[1:]) for k, p in act["matrix"].items()}
-        for (i, j), p in cells.items():
-            for nxt in ((i + 1, j), (i, j + 1)):
-                if nxt in cells and cells[nxt] < p:
-                    out.append(_finding(b["id"], "wrong_value",
-                                        f"Matrix cell {i}-{j} gives P{p} but cell {nxt[0]}-{nxt[1]} gives a more "
-                                        f"urgent P{cells[nxt]}.", "medium"))
+        text = " ".join(acc.evidence_text(s, e) for e in cited)
+        if not (_words(t["title"]) & _words(text)):
+            out.append(_f("h_task_words", t["id"], "unsupported",
+                          "No word of the task title appears in the evidence it cites.", "medium"))
+        spoke = set().union(*(acc.participants(s, e) for e in cited))
+        if t["owner"] not in spoke:
+            out.append(_f("h_owner_in_evidence", t["id"], "misattributed",
+                          "The owner is not a speaker or email party in the evidence the task cites.", "medium"))
+    ex = b["expansion"]
+    name = b["account"]["name"]
+    texts = [acc.evidence_text(s, e) for e in ex["evidence"] if e in acc.evidence_ids(s)]
+    if texts and not any(name in t for t in texts):
+        out.append(_f("h_expansion_names_account", "expansion", "misattributed",
+                      f"The cited news does not mention {name}.", "medium"))
     return out
 
 
-BEST_PRACTICE = [bp_broad_field_acl, bp_never_matching_condition, bp_catch_all_shadows,
-                 bp_business_rule_order_tie, bp_approval_without_approvers, bp_escalation_chain,
-                 bp_priority_matrix]
+def check(b, s):
+    return {"findings": structural(b, s) + heuristics(b, s)}
 
 
-def check(cfg, reqs):
-    findings = [_finding(f["object"], f["category"], f["explanation"], f["confidence"])
-                for f in integrity.run_all(cfg, reqs)]
-    for rule in BEST_PRACTICE:
-        findings += rule(cfg)
-    return {"findings": findings}
-
-
-def run(case_path):
-    """Runner entry point: one case file in, one result dict out."""
-    _, reqs = integrity.load_baseline()
-    return check(integrity.load_yaml(case_path), reqs)
+def run(case_dir):
+    d = Path(case_dir)
+    return check(yaml.safe_load((d / "brief.yaml").read_text()), yaml.safe_load((d / "sources.yaml").read_text()))
 
 
 if __name__ == "__main__":

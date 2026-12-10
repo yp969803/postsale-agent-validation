@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "Two different tasks share the id T-30 (admin training scheduling and sandbox access), so the id is not unique and the tasks can't be told apart.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-38",
+      "category": "misattributed",
+      "explanation": "The customer security questionnaire is owned by Maya Jain, a vendor forward deployed engineer. The customer's security lead, Dev Tanaka (p02), is the likelier owner.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login issue comes from an SSO/identity-provider certificate problem. The IT lead (p06) would be the better contact than the project lead.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0203152,
+    "num_turns": 2,
+    "duration_ms": 7282,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1042
+  }
+}

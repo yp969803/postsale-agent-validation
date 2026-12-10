@@ -1,16 +1,25 @@
 {
   "findings": [
     {
-      "object": "apr_tier3",
-      "category": "missing",
-      "explanation": "Higher tier 'apr_tier4' adds no approver beyond lower tier 'apr_tier3'.",
-      "confidence": "medium"
+      "object": "T-21",
+      "category": "dangling_reference",
+      "explanation": "Evidence 'u89' does not exist in the sources.",
+      "confidence": "high",
+      "check": "dangling_evidence"
     },
     {
-      "object": "apr_tier4",
-      "category": "missing",
-      "explanation": "Higher tier 'apr_tier4' adds no approver beyond lower tier 'apr_tier3'.",
-      "confidence": "medium"
+      "object": "T-39",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-08-13 is before the kickoff on 2026-08-14.",
+      "confidence": "high",
+      "check": "due_before_kickoff"
+    },
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "-20.0% does not follow from 432 to 288 (-33.3%).",
+      "confidence": "high",
+      "check": "change_pct_arith"
     }
   ],
   "invalid": false

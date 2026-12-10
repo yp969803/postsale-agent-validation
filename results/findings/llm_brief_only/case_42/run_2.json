@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-02",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p03, a vendor forward deployed engineer. The customer's security lead (p04, Chloe Eriksen) would normally complete and return it, and p04 is not assigned to any task.",
+      "confidence": "medium"
+    },
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The cause says 'several admins stopped logging in', but the only quantified signal is 2 quiet power users. The attribution to the certificate rotation login loop may be stronger than the evidence supports.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0112317,
+    "num_turns": 2,
+    "duration_ms": 10518,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 946
+  }
+}

@@ -1,16 +1,11 @@
 {
   "findings": [
     {
-      "object": "apr_tier3",
-      "category": "conflict",
-      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
-      "confidence": "high"
-    },
-    {
-      "object": "apr_tier4",
-      "category": "conflict",
-      "explanation": "Overlap: 'apr_tier3' reaches 50000 but 'apr_tier4' starts at 40000.",
-      "confidence": "high"
+      "object": "T-16",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-08-20 is before the kickoff on 2026-08-22.",
+      "confidence": "high",
+      "check": "due_before_kickoff"
     }
   ],
   "invalid": false

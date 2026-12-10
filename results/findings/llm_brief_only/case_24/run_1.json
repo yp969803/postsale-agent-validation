@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "contradiction",
+      "explanation": "T-23 (finish SSO and SCIM configuration) is marked done, but the renewal open risks say SCIM provisioning is still failing its group-sync test. The risk cites e5, which is also cited as evidence for T-23.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-34",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p01). The customer's security lead (p04) is the more likely owner, and p04 has no tasks at all.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.018399199999999998,
+    "num_turns": 2,
+    "duration_ms": 6462,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 850
+  }
+}

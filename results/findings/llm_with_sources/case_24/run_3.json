@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "T-23 is marked done, but Hugo Rao's 8 July email (e5) says SCIM provisioning is still failing its group-sync test and he cannot sign it off. Only SSO is live, so the task is not complete. The brief's own open risks also say SCIM is failing.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The customer's own acquisition of Dovetail Metrics (n2) is not evidence that the customer will buy more. The only expansion interest in the sources is Priya Mensah's remark about the Sales Operations team next year (u12), and she said there is no commitment. The brief omits that and overstates the signal.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.016741000000000002,
+    "num_turns": 2,
+    "duration_ms": 12414,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1476
+  }
+}

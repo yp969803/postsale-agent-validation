@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "The due date is wrong. In u11 the CSM committed to book the training and send invites by May 13, not May 21. The brief's May 21 is closer to the first session date (May 20).",
+      "confidence": "high"
+    },
+    {
+      "object": "R1",
+      "category": "unsupported",
+      "explanation": "The cited evidence u10 is only a request to schedule Finance admin training that avoids Mondays. It says nothing about an adoption workshop or the quiet admins, so it does not back this action.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The brief says the Kestrel team will be integrated 'this year'. n2 says only 'over the coming quarters', so the timing is stronger than the source. The brief also omits the Procurement idea from u12, which carries no commitment.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013884200000000001,
+    "num_turns": 2,
+    "duration_ms": 9460,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1190
+  }
+}

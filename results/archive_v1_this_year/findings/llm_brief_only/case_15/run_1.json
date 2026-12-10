@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The stated cause, a pricing dispute with the customer's finance team, is not supported by the cited evidence. R2 and its evidence e6 point to login issues as the likely driver, so the cause contradicts the recommended action.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-36",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire would normally be completed by the customer's security lead (Grace Okafor, p03). It is assigned to the vendor forward deployed engineer, p01.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-02",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-06-16 and the go-live target was 2026-07-02. As of 2026-08-13 it is still in progress, and the SCIM group-sync test is still failing. The plan does not reflect that the go-live and due date have been missed.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-17",
+      "category": "wrong_value",
+      "explanation": "The due date 2026-06-07 is a Sunday, which is unusual for a deliverable and is out of line with the other due dates, which all fall on weekdays.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0220752,
+    "num_turns": 2,
+    "duration_ms": 8752,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1226
+  }
+}

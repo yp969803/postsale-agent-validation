@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "wrong_value",
+      "explanation": "The brief says Brackenridge Labs will be integrated 'this year'. The news item says the team will be integrated 'over the coming quarters', so the timeline is stated more firmly than the source supports.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011064000000000001,
+    "num_turns": 2,
+    "duration_ms": 7851,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 908
+  }
+}

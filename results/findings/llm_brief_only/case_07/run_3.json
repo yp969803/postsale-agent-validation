@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-35",
+      "category": "dangling_reference",
+      "explanation": "Owner p15 is not in the people list.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by the vendor forward deployed engineer (p04). The customer security lead (p05) would be the expected owner.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-24",
+      "category": "wrong_value",
+      "explanation": "Due 2026-07-19 and still in progress as of 2026-09-19, after the go-live target of 2026-08-08. The SCIM group-sync test is still failing, so the plan dates look stale or inconsistent.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0115251,
+    "num_turns": 2,
+    "duration_ms": 9394,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 975
+  }
+}

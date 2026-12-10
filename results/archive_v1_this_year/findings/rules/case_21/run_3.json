@@ -1,0 +1,26 @@
+{
+  "findings": [
+    {
+      "object": "T-06",
+      "category": "dangling_reference",
+      "explanation": "Evidence 'u70' does not exist in the sources.",
+      "confidence": "high",
+      "check": "dangling_evidence"
+    },
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "-21.6% does not follow from 628 to 402 (-36.0%).",
+      "confidence": "high",
+      "check": "change_pct_arith"
+    },
+    {
+      "object": "expansion",
+      "category": "misattributed",
+      "explanation": "The cited news does not mention Quartz Mobility.",
+      "confidence": "medium",
+      "check": "h_expansion_names_account"
+    }
+  ],
+  "invalid": false
+}

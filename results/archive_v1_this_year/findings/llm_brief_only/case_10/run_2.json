@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-04",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is a customer-side task, but it is owned by the vendor's forward deployed engineer (p02). The customer's security lead (p06) looks like the right owner.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009740200000000001,
+    "num_turns": 2,
+    "duration_ms": 6573,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 797
+  }
+}

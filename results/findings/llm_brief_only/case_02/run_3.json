@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says weekly active users are down 38.1%. The risk section gives 407 to 174, which is -57.2%.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "days_to_renewal is 313, but 2026-04-13 to 2027-01-19 is 281 days.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-23",
+      "category": "unsupported",
+      "explanation": "Admin training for the 'Procurement team' looks odd next to the admin-user focus elsewhere. The task title may be invented or wrong. It is also marked done even though R1 still proposes a workshop for admins.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0110582,
+    "num_turns": 2,
+    "duration_ms": 7194,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 929
+  }
+}

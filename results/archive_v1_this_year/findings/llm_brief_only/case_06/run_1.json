@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-29",
+      "category": "contradiction",
+      "explanation": "Task id T-29 is used twice, for the sandbox access task and the SSO/SCIM task. Ids should be unique, so evidence and status can't be told apart.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-05-23 is before the kickoff date of 2026-05-26, so a task from the kickoff call can't have been due then.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-23",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the forward deployed engineer (p01). The customer's security lead (p03) would be the more likely owner.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-03",
+      "category": "misattributed",
+      "explanation": "Scheduling admin training for the Finance team is assigned to the customer's security lead (p03), which is an odd role fit.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.019933199999999998,
+    "num_turns": 2,
+    "duration_ms": 8249,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1009
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p05), while the customer's security lead (p03) is a more natural owner. The owner looks wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login and certificate-rotation issue is an identity provider problem, so the IT lead (p04) looks like the right contact. The action targets the project lead instead.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0220372,
+    "num_turns": 2,
+    "duration_ms": 8636,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1219
+  }
+}

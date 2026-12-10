@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by p02, a vendor forward deployed engineer. The customer's security lead (p01) would normally complete and return it, and p01 is not assigned to any task.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-37",
+      "category": "unsupported",
+      "explanation": "The data-quality audit of the customer's warehouse cites only u2, which is the go-live evidence line. It has no task-specific evidence, unlike the other tasks, so it looks invented.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0209992,
+    "num_turns": 2,
+    "duration_ms": 7545,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1084
+  }
+}

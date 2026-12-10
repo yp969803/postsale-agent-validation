@@ -1,17 +1,4 @@
 {
-  "findings": [
-    {
-      "object": "sla_resolution_p3",
-      "category": "wrong_value",
-      "explanation": "resolution target for P4 (720 min) is shorter than for P3 (1440 min).",
-      "confidence": "high"
-    },
-    {
-      "object": "sla_resolution_p4",
-      "category": "wrong_value",
-      "explanation": "resolution target for P4 (720 min) is shorter than for P3 (1440 min).",
-      "confidence": "high"
-    }
-  ],
+  "findings": [],
   "invalid": false
 }

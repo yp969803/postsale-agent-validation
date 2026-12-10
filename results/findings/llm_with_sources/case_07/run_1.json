@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-35",
+      "category": "dangling_reference",
+      "explanation": "Owner p15 is not in the roster. In u5 Rosa Silva (p03) committed to send sandbox access and the data dictionary.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "Harborline's acquisition of Lumen Route is the customer's own news. It does not show demand for more of the vendor's product, so it is not a clear expansion signal. The only expansion statement is u12: a possible Sales Operations team next year, with no commitment. The brief omits that and presents a stronger signal than the sources support.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0290692,
+    "num_turns": 2,
+    "duration_ms": 9266,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1065
+  }
+}

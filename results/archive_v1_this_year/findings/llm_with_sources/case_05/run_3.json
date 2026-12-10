@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "R1",
+      "category": "contradiction",
+      "explanation": "The customer said admin training must not be on Mondays because that is their all-hands day. R1 proposes a Monday workshop for admins.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "n2 says the team will be integrated 'over the coming quarters', not 'this year'. The timing is stronger than the source. Also, the headcount is of an acquired team, so it is not a confirmed seat expansion.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0121468,
+    "num_turns": 2,
+    "duration_ms": 7853,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1016
+  }
+}

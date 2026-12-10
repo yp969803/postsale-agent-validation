@@ -2,14 +2,14 @@
 """Run a checker over cases, k times each, saving one findings file per run.
 
 Output: results/findings/<checker>/<case_id>/run_<j>.json   {"findings": [...], "invalid": bool, "meta": {...}}
-        results/raw/<checker>/<case_id>/run_<j>.json         raw CLI stdout (LLM checkers only)
+        results/raw/<checker>/<case_id>/run_<j>.json         raw CLI output (LLM checkers only)
         results/raw/<checker>/<case_id>/run_<j>.prompt.txt   exact prompt sent (LLM checkers only)
 
 Usage: python3 run_checkers.py --checker rules [--split development|held_out|all]
                                [--cases case_01 case_02 ...] [--k 3] [--force]
-Existing run files are kept (so an interrupted run can resume) unless --force is given.
-Checker modules (checkers/<name>.py) expose run(case_path) -> {"findings": [...], optional "invalid", "meta", ...}
-and may expose preflight(). A checker only receives the case file path, never ground truth.
+Checker modules (checkers/<name>.py) expose run(case_dir) -> {"findings": [...], optional "invalid", "meta", ...}
+and may expose preflight(). A checker only receives the case directory, never the answer key.
+Existing run files are kept, so an interrupted run resumes; --force redoes them.
 If the claude CLI is missing or not logged in, an LLM checker stops with a clear message (exit 2).
 """
 import argparse
@@ -42,11 +42,11 @@ def main():
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
     mod = importlib.import_module(f"checkers.{a.checker}")
+    cost, calls, invalid, skipped = 0.0, 0, 0, 0
+    cases = select_cases(a.split, a.cases)
     try:
         if hasattr(mod, "preflight"):
             mod.preflight()
-        cost, calls, invalid, skipped = 0.0, 0, 0, 0
-        cases = select_cases(a.split, a.cases)
         for cid in cases:
             d, rd = Path(a.out) / a.checker / cid, Path(a.raw) / a.checker / cid
             d.mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,7 @@ def main():
                 if target.exists() and not a.force:
                     skipped += 1
                     continue
-                res = mod.run(str(ROOT / "cases" / f"{cid}.yaml"))
+                res = mod.run(str(ROOT / "cases" / cid))
                 res.setdefault("invalid", False)
                 raw, prompt, stderr = res.pop("raw", None), res.pop("prompt", None), res.pop("stderr", None)
                 if raw is not None:
@@ -67,10 +67,11 @@ def main():
                 target.write_text(json.dumps(res, indent=2) + "\n")
                 calls += 1
                 invalid += bool(res["invalid"])
-                cost += (res.get("meta") or {}).get("cost_usd") or 0.0
+                c = (res.get("meta") or {}).get("cost_usd") or 0.0
+                cost += c
                 print(f"{a.checker} {cid} run {j}: {len(res['findings'])} findings"
                       + (f" INVALID ({res.get('invalid_reason')})" if res["invalid"] else "")
-                      + (f" ${res['meta'].get('cost_usd'):.4f}" if res.get("meta", {}).get("cost_usd") else ""), flush=True)
+                      + (f" ${c:.4f}" if c else ""), flush=True)
     except ClaudeUnavailable as e:
         print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(2)

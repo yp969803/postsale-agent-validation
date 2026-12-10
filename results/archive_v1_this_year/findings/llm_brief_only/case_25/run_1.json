@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-01",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 is not in the people list (p01-p06).",
+      "confidence": "high"
+    },
+    {
+      "object": "risk",
+      "category": "contradiction",
+      "explanation": "Health score 55 is labelled 'Stable' even though weekly active users fell 34.6% and power users went quiet. The band doesn't fit the score or the risk described.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.017067199999999998,
+    "num_turns": 2,
+    "duration_ms": 6024,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 748
+  }
+}

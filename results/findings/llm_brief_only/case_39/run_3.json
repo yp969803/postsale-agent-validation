@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire would normally be completed by the customer's security lead (Kira Bianchi, p05). Here it is assigned to the vendor's forward deployed engineer (p06), and p05 has no task at all.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.009627900000000002,
+    "num_turns": 2,
+    "duration_ms": 5697,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 786
+  }
+}

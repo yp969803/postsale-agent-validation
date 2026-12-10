@@ -1,0 +1,49 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 is not in the people list.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-04",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor FDE (p03). The customer's security lead (p05) would be the expected owner.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-28",
+      "category": "unsupported",
+      "explanation": "A custom executive dashboard for the sponsor looks invented. Its only evidence, u8, is cited for the Salesforce sync task. The task is also past its due date and still in progress.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-29",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-08-30 and is still in progress as of 2026-10-26, after the go-live date. The plan does not show it as overdue or as blocking go-live.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-25",
+      "category": "wrong_value",
+      "explanation": "The due date 2026-08-23 is a Sunday, which is odd for scheduling training.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012034,
+    "num_turns": 2,
+    "duration_ms": 7683,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1026
+  }
+}

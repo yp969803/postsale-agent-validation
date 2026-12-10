@@ -1,16 +1,18 @@
 {
   "findings": [
     {
-      "object": "sla_resolution_p5",
-      "category": "missing",
-      "explanation": "No resolution SLA for P5 incidents.",
-      "confidence": "high"
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "313 days to renewal, but 2027-01-19 is 281 days after 2026-04-13.",
+      "confidence": "high",
+      "check": "days_to_renewal_arith"
     },
     {
-      "object": "sla_resolution_p5",
-      "category": "dangling_reference",
-      "explanation": "REQ-03 points to 'sla_resolution_p5', which does not exist.",
-      "confidence": "high"
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Usage averages 407 -> 174 differ from the usage data (407 -> 252).",
+      "confidence": "high",
+      "check": "usage_avg_vs_table"
     }
   ],
   "invalid": false

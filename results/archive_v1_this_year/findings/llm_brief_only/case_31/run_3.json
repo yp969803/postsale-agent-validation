@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The signal says the acquisition will be integrated 'this year' and presents it as an expansion opportunity. A single news item probably doesn't support the integration timing, and nothing in the brief shows the acquisition leads to more seats or licences for this vendor.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.011784400000000002,
+    "num_turns": 2,
+    "duration_ms": 8730,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1002
+  }
+}

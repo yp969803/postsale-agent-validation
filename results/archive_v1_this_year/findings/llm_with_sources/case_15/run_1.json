@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "unsupported",
+      "explanation": "The cause is given as a pricing dispute with the customer's finance team. No source says this. e6 says the drop followed an identity provider certificate rotation on July 27 and a login loop, and that several admins stopped logging in after support fixed it on July 29.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The Mossbank acquisition is presented as an expansion signal, but no source shows buying intent. The only expansion remark is u12, a possible Support team next year with no commitment. Also, n2 says integration happens over the coming quarters, not 'this year'.",
+      "confidence": "low"
+    },
+    {
+      "object": "renewal",
+      "category": "missing",
+      "explanation": "The open risks leave out the login problems after the certificate rotation, where several admins stopped logging in (e6). This is the likely driver of the usage drop.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.030547200000000004,
+    "num_turns": 2,
+    "duration_ms": 9981,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1214
+  }
+}

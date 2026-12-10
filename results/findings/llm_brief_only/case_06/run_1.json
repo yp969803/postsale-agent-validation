@@ -1,0 +1,43 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-05-23 is before the kickoff date 2026-05-26, so the task was due before the plan existed.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-29",
+      "category": "contradiction",
+      "explanation": "Task id T-29 is used twice, for the sandbox access task and for the SSO/SCIM task, so the ids are ambiguous.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-23",
+      "category": "misattributed",
+      "explanation": "A security questionnaire is owned by the vendor forward deployed engineer (p01) rather than the customer's security lead (p03). Owner looks wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-03",
+      "category": "misattributed",
+      "explanation": "Scheduling admin training for the Finance team is owned by the customer security lead (p03), which doesn't fit the role. It may be swapped with T-23.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0206632,
+    "num_turns": 2,
+    "duration_ms": 7598,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1078
+  }
+}

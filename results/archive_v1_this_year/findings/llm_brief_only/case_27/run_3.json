@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "dangling_reference",
+      "explanation": "Owner p18 does not exist in the people list.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-28",
+      "category": "unsupported",
+      "explanation": "A custom executive dashboard for the sponsor looks like an invented task. It has only a single weak citation (u8, which is also cited for the Salesforce sync). It is also overdue, because its due date of 2026-09-10 is before the as-of date.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-04",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p03). It would more plausibly belong to the customer's security lead (p05) or the CSM.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012315000000000001,
+    "num_turns": 2,
+    "duration_ms": 10576,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1055
+  }
+}

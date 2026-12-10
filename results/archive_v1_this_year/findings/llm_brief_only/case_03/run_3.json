@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-37",
+      "category": "unsupported",
+      "explanation": "The data-quality audit task cites only u2, which is the go-live evidence line, and no email. It looks invented or not backed by the kickoff call. It is also still in progress well past its 2026-03-27 due date and past the go-live date.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0107521,
+    "num_turns": 2,
+    "duration_ms": 8096,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 897
+  }
+}

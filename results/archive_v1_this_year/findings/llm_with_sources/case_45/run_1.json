@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news says Nimbus Ledger will be integrated 'over the coming quarters'. The brief says 'this year', which is a firmer timeline than the source gives. The acquisition is also Harborline's own, and it does not by itself show a seat expansion. The brief also leaves out the customer's non-committal remark in u12 about possibly looking at the Support team next year.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.029611199999999997,
+    "num_turns": 2,
+    "duration_ms": 8847,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1122
+  }
+}

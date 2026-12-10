@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "ARR 156000 differs from the order form (130000).",
+      "confidence": "high",
+      "check": "arr_vs_contract"
+    }
+  ],
+  "invalid": false
+}

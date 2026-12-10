@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "wrong_value",
+      "explanation": "Marked done, but e5 (July 8) says SCIM provisioning is still failing its group-sync test and has not been signed off. Only SSO is live. The brief's own open risk says SCIM is still failing.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "Oakline's own acquisition of Dovetail is not a clear expansion signal for this vendor. The 'integrated this year' timing is also stronger than the news, which says 'over the coming quarters'. The brief omits the customer's actual expansion remark (u12: Sales Operations team next year, with no commitment).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0148538,
+    "num_turns": 2,
+    "duration_ms": 10027,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1287
+  }
+}

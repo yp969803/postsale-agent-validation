@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "The order form gives a renewal date of 2027-07-10, not 2027-08-18. The days_to_renewal of 334 is wrong for the same reason. From 2026-09-18 to 2027-07-10 is 295 days.",
+      "confidence": "high"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The news item says Quillon will be integrated 'over the coming quarters'. The brief says 'this year', which is a firmer timeline. The acquisition is also the customer's own M&A, and the brief does not show that it creates a vendor expansion opportunity.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0124745,
+    "num_turns": 2,
+    "duration_ms": 8881,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1050
+  }
+}

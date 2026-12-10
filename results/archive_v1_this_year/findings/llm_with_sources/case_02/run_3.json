@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Usage metrics are wrong. The last two complete weeks (03-30 and 04-06) average about 252.5, not 174. The prior average of 407 is correct. The real change is about -38%, not -57.2%.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "wrong_value",
+      "explanation": "From the as-of date of 2026-04-13 to the renewal date of 2027-01-19 is 281 days, not 313.",
+      "confidence": "high"
+    },
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says WAU is down 38.1%, but the risk section says -57.2%. The two figures are inconsistent. The source data supports about -38%.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.013379100000000001,
+    "num_turns": 2,
+    "duration_ms": 9635,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1139
+  }
+}

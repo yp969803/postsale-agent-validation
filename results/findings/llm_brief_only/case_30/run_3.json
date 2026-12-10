@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-23",
+      "category": "contradiction",
+      "explanation": "T-23 (finish SSO and SCIM configuration) is marked done, but the renewal open risks say SCIM provisioning is still failing its group-sync test, citing e5, the same email cited for T-23.",
+      "confidence": "medium"
+    },
+    {
+      "object": "renewal",
+      "category": "unsupported",
+      "explanation": "The brief says the executive sponsor has confirmed they will renew. It cites only a single call line, u13, and this reads as stronger than a typical non-committal statement. Meanwhile usage is down 35% and the health score is on Watch, which doesn't fit a confirmed intent.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-36",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the forward deployed engineer (p02). It would more naturally sit with the customer success manager or the customer's security lead (p05).",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0127509,
+    "num_turns": 2,
+    "duration_ms": 8129,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1098
+  }
+}

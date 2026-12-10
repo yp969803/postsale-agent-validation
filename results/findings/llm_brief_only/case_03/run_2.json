@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p02). A customer-side security questionnaire would normally belong to the customer security lead (p01).",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-37",
+      "category": "unsupported",
+      "explanation": "A data-quality audit of the customer's warehouse is cited only to u2, which is the go-live evidence. It looks like an invented task. It is also still in progress well past its due date and past go-live.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-04",
+      "category": "wrong_value",
+      "explanation": "SSO/SCIM is in progress, 8 weeks past its due date of 2026-03-23 and past the 2026-04-07 go-live, as of 2026-05-19. The plan does not reflect the slip, and the go-live date or status looks stale.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0126693,
+    "num_turns": 2,
+    "duration_ms": 8292,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1089
+  }
+}

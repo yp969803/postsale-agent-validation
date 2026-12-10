@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-09",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p06). The customer's Security lead (p04, Tara Kowalski) would be the natural owner, and p04 is not assigned to any task.",
+      "confidence": "medium"
+    },
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "A health score of 57 with the band 'Stable' does not fit a 38.5% drop in weekly active users and quiet power users. The band looks too benign for that score or for the drop.",
+      "confidence": "low"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The kickoff date (2026-05-30) and the go-live date (2026-06-20) both fall on a Saturday, which is unlikely for a kickoff call and a go-live. At least one date looks wrong.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.021265199999999998,
+    "num_turns": 2,
+    "duration_ms": 8281,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1137
+  }
+}

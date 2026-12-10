@@ -1,0 +1,19 @@
+{
+  "findings": [
+    {
+      "object": "T-35",
+      "category": "dangling_reference",
+      "explanation": "Owner 'p15' is not a person in the roster.",
+      "confidence": "high",
+      "check": "dangling_owner"
+    },
+    {
+      "object": "T-35",
+      "category": "misattributed",
+      "explanation": "The owner is not a speaker or email party in the evidence the task cites.",
+      "confidence": "medium",
+      "check": "h_owner_in_evidence"
+    }
+  ],
+  "invalid": false
+}

@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-12",
+      "category": "wrong_value",
+      "explanation": "Due date 2026-06-03 is before the kickoff date of 2026-06-06, which is implausible for a task from the kickoff call.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0099214,
+    "num_turns": 2,
+    "duration_ms": 7534,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 815
+  }
+}

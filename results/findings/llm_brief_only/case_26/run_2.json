@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says weekly active users are down 30.2%, but the risk section's metrics (318 to 296) give -6.9%.",
+      "confidence": "high"
+    },
+    {
+      "object": "T-06",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor FDE (p02). The customer's security lead (p03) would normally complete it, and p03 owns no task.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-02",
+      "category": "wrong_value",
+      "explanation": "The due date 2026-07-04 is a Saturday, a US holiday weekend, and just before the 07-06 go-live. This looks like an odd or altered date.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0131986,
+    "num_turns": 2,
+    "duration_ms": 8552,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1142
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-26",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is assigned to the vendor forward deployed engineer (p03). The customer security lead (p01) is the more likely owner, or at least the one who would be involved.",
+      "confidence": "low"
+    },
+    {
+      "object": "R2",
+      "category": "misattributed",
+      "explanation": "The login and certificate rotation problem involves the identity provider. The IT lead (p04) owns SSO and SCIM (T-17), so the check-in may belong with them and not with the project lead.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0131456,
+    "num_turns": 2,
+    "duration_ms": 8952,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1138
+  }
+}

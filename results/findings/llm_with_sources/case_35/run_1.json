@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "Weekly active users fell from a prior average of 710 to a current average of about 498, which is -29.9%, not -17.9%. The brief's own renewal open risk says 29.9%, so the two figures also disagree.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0286632,
+    "num_turns": 2,
+    "duration_ms": 7811,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1020
+  }
+}

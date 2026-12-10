@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "T-21",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by p02, the vendor's forward deployed engineer. The customer's security lead (p01) is the likelier owner, and p01 is not assigned to any task.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0100604,
+    "num_turns": 2,
+    "duration_ms": 7368,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 829
+  }
+}

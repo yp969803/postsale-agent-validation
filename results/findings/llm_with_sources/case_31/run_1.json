@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "missing",
+      "explanation": "The project lead said on the kickoff call (u14) that Chloe Bianchi, the security lead, is leaving next quarter and the security contact will change. The brief leaves this out of the renewal open risks and out of the people context.",
+      "confidence": "medium"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0288892,
+    "num_turns": 2,
+    "duration_ms": 8677,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1047
+  }
+}

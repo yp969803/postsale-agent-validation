@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-26",
+      "category": "misattributed",
+      "explanation": "The customer security questionnaire is owned by the vendor forward deployed engineer (p03). It would more plausibly sit with the customer security lead (p01) or the CSM.",
+      "confidence": "low"
+    },
+    {
+      "object": "expansion",
+      "category": "unsupported",
+      "explanation": "The signal says the acquisition will be 'integrated this year'. It also treats a 130-person acquisition as an expansion signal. A single news item may not support either claim.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0210912,
+    "num_turns": 2,
+    "duration_ms": 9334,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1132
+  }
+}

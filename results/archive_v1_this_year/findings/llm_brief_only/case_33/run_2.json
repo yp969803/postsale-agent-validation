@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-19",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p05). The customer's security lead (p03) would be the more natural owner, so the owner may be wrong.",
+      "confidence": "low"
+    },
+    {
+      "object": "T-36",
+      "category": "unsupported",
+      "explanation": "Admin training for the 'Procurement team' looks invented. Nothing else in the brief mentions Procurement, and the only related item is the admin adoption workshop in R1. The task is marked done although it was only a scheduling task, and its due date falls on a Sunday.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.014126399999999999,
+    "num_turns": 2,
+    "duration_ms": 9358,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1236
+  }
+}

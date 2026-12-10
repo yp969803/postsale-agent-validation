@@ -1,4 +1,12 @@
 {
-  "findings": [],
+  "findings": [
+    {
+      "object": "T-34",
+      "category": "misattributed",
+      "explanation": "The owner is not a speaker or email party in the evidence the task cites.",
+      "confidence": "medium",
+      "check": "h_owner_in_evidence"
+    }
+  ],
   "invalid": false
 }

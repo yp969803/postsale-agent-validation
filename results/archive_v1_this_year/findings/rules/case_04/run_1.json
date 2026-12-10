@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "2 tasks share the id T-30.",
+      "confidence": "high",
+      "check": "duplicate_task_id"
+    }
+  ],
+  "invalid": false
+}

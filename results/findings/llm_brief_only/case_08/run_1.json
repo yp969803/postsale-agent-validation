@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-13",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by p05, the vendor's forward deployed engineer. The customer's security lead (p01) would be the natural owner, so this looks like the wrong person.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-12",
+      "category": "dangling_reference",
+      "explanation": "The task cites evidence id u89. Every other kickoff line id in the brief is a low number (u2 to u14), so u89 looks like a non-existent or mistyped kickoff-call line.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0209972,
+    "num_turns": 2,
+    "duration_ms": 8085,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1109
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "findings": [
+    {
+      "object": "T-30",
+      "category": "contradiction",
+      "explanation": "Task id T-30 is used for two different tasks (admin training scheduling and sandbox access/data dictionary). Ids should be unique, so one of them is probably mislabeled.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-38",
+      "category": "misattributed",
+      "explanation": "The security questionnaire is owned by the vendor forward deployed engineer (p04). The customer's security lead (p02, Dev Tanaka) would be the likelier owner of completing and returning it.",
+      "confidence": "low"
+    },
+    {
+      "object": "plan",
+      "category": "wrong_value",
+      "explanation": "The target go-live of 2026-06-14 is six weeks before the as_of date of 2026-07-26. SSO/SCIM (T-05) is still in progress and SCIM is failing, so the go-live date or status looks inconsistent. The plan has no revised date.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012585700000000002,
+    "num_turns": 2,
+    "duration_ms": 8274,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1081
+  }
+}

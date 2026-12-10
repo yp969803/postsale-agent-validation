@@ -1,0 +1,31 @@
+{
+  "findings": [
+    {
+      "object": "T-15",
+      "category": "misattributed",
+      "explanation": "The customer's security questionnaire is owned by the vendor's forward deployed engineer (p04). The customer's security lead (p03, Sam Patel) would be the expected owner.",
+      "confidence": "medium"
+    },
+    {
+      "object": "T-11",
+      "category": "wrong_value",
+      "explanation": "The task was due 2026-07-12 but is still 'in_progress' as of 2026-08-30. The target go-live of 2026-07-19 has also passed. The plan status looks stale or overdue, and SCIM is still failing.",
+      "confidence": "low"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.0133898,
+    "num_turns": 2,
+    "duration_ms": 8892,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1163
+  }
+}

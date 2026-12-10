@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "renewal",
+      "category": "contradiction",
+      "explanation": "The open risk says weekly active users are down 30.2% over two weeks. The risk section gives 318 to 296, which is -6.9%.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.019385200000000002,
+    "num_turns": 2,
+    "duration_ms": 7479,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 925
+  }
+}

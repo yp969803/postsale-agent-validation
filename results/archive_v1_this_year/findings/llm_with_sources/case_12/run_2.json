@@ -1,0 +1,25 @@
+{
+  "findings": [
+    {
+      "object": "risk",
+      "category": "wrong_value",
+      "explanation": "power_users_quiet is 3, but with the 7-day convention and an as-of date of 2026-07-26 only two power users are quiet. Ana Silva last logged in 07-14 and Quinn Dalton on 07-12. The other three logged in on 07-25 or 07-26.",
+      "confidence": "high"
+    }
+  ],
+  "invalid": false,
+  "invalid_reason": null,
+  "meta": {
+    "model": [
+      "claude-sonnet-5-5"
+    ],
+    "requested_model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "cost_usd": 0.012739599999999998,
+    "num_turns": 2,
+    "duration_ms": 8374,
+    "stop_reason": "tool_use",
+    "input_tokens": 2,
+    "output_tokens": 1076
+  }
+}
